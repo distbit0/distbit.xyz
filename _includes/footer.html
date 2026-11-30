@@ -1,4 +1,6 @@
 <footer class="footer-main">
+    {% if site.footer-quote %}<p class="footer-quote">{{ site.footer-quote }}</p>{% endif %}
+
     {{ site.title }} © {{ site.time | date: '%Y' }}
 
     <a class="link" href="{{ site.url }}/feed.xml" target="_blank">
