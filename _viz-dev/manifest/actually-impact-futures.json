@@ -1,0 +1,42 @@
+{
+  "note": "actually-impact-futures.md",
+  "post_title": "(Actually) impact futures",
+  "figures": [
+    {
+      "name": "impact-rebalancing",
+      "title": "A fixed number of claims is sized for the old spread",
+      "idea": "A hedge made of a fixed number of outcome claims gains or loses when news revises the event spread, more so when probability moves with it; an impact claim does not.",
+      "after": "Probability changes while the impact estimate remains stable"
+    },
+    {
+      "name": "impact-amplification",
+      "title": "Dividing by a small probability amplifies errors",
+      "idea": "Each single-market estimate of the spread divides by a probability, so input errors grow as that probability shrinks.",
+      "after": "The outcome-A calculation has much less amplification"
+    },
+    {
+      "name": "impact-fixed-point",
+      "title": "A chance of conditional settlement leaves one stable price",
+      "idea": "Settling to the market's own price makes every price self-consistent; any chance of settling from conditional markets leaves the true spread as the only one.",
+      "after": "While an impact future is live, it needs only a meaningful chance"
+    },
+    {
+      "name": "impact-spot-average",
+      "title": "Spot sits between the two conditional prices",
+      "idea": "Spot is the probability-weighted average of the conditional prices, so a probability move shifts spot by that move times the spread.",
+      "after": "`change_spot(t) ≈ impact(t)"
+    },
+    {
+      "name": "impact-hidden-state",
+      "title": "A hidden state puts co-movement into the event beta",
+      "idea": "A hidden state that moves both the outcome probability and the asset price makes the event beta differ from the causal effect and from the conditional spread.",
+      "after": "A beta measured over intermediate probability changes"
+    },
+    {
+      "name": "impact-correction-rules",
+      "title": "Each correction rule is a gain and a split",
+      "idea": "The four forecast-error correction rules differ in how much of a mispricing they correct and how much noise they carry.",
+      "after": "The choice is therefore of a gain and a split"
+    }
+  ]
+}
