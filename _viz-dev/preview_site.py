@@ -12,6 +12,7 @@ does not run Jekyll or the Liquid layouts. Check the result with _viz-dev/check_
 
 import argparse
 import html
+import os
 import shutil
 import subprocess
 import sys
@@ -70,7 +71,8 @@ def main():
     auto_blog.hiddenPostPostfix = config["hiddenPostPostfix"]
     auto_blog.contactInfo = config["contactInfo"]
 
-    out_dir = Path(arguments.out)
+    notes_dir = str(Path(arguments.notes).resolve())
+    out_dir = Path(arguments.out).resolve()
     posts_dir = out_dir / "posts"
     html_dir = out_dir / "html"
     for directory in (posts_dir, html_dir):
@@ -78,10 +80,12 @@ def main():
             shutil.rmtree(directory)
         directory.mkdir(parents=True)
     shutil.copytree(REPO_ROOT / "assets", html_dir / "assets")
+    # The publisher's blockquote step writes a debug convo.json into the working directory; keep it in the output.
+    os.chdir(out_dir)
 
     note_paths = (
-        auto_blog.find_files_containing_string(arguments.notes, auto_blog.postPostfix)
-        + auto_blog.find_files_containing_string(arguments.notes, auto_blog.hiddenPostPostfix)
+        auto_blog.find_files_containing_string(notes_dir, auto_blog.postPostfix)
+        + auto_blog.find_files_containing_string(notes_dir, auto_blog.hiddenPostPostfix)
     )
     all_file_names = [Path(note_path).name for note_path in note_paths]
     for note_path in note_paths:
