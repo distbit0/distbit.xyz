@@ -120,7 +120,9 @@ CSS where possible.
    "what it shows."` The marker goes on its own line straight after the paragraph that introduces the idea, never
    inside a list, a blockquote or the scratchpad.
 6. Record the post's figures in `_viz-dev/manifest/NOTE-SLUG.json` (see the existing files).
-7. Before publishing, build the whole site privately with `preview_site.py` and run `check_site.py` on it.
+7. Before publishing, build every post privately with `preview_site.py` and run `check_site.py` on the result. The
+   preview runs the publisher's formatter and kramdown, not Jekyll's layouts, so also open one live post after
+   publishing.
 
 ## Publishing
 

@@ -1,0 +1,12 @@
+{
+  "note": "llm-idea-workbench.md",
+  "post_title": "Llm idea workbench",
+  "figures": [
+    {
+      "name": "workbench-compose-panels",
+      "title": "A panel's output is an idea the next panel can take",
+      "idea": "A panel is a function over ideas whose output is another idea, so one panel's output can be dropped into the next and a chain that works can be saved as a new, larger panel.",
+      "after": "- Connects to Twitter to import ideas from tweets"
+    }
+  ]
+}

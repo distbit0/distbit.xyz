@@ -1,0 +1,12 @@
+{
+  "note": "deflationary-spirals.md",
+  "post_title": "Deflationary spirals",
+  "figures": [
+    {
+      "name": "deflation-loop-gain",
+      "title": "Falling prices feed on themselves only if production and demand respond weakly",
+      "idea": "The loop runs away only while each price fall causes a next fall at least as large; producers cutting production and consumers buying more at lower prices shrink each round, so the fall stops at a finite level.",
+      "after": "## A deflationary spiral is the idea"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "note": "learning-as-adding-new-functions-to-a-concept-network.md",
+  "post_title": "Learning as adding new functions to a concept network",
+  "figures": [
+    {
+      "name": "concept-network-integration",
+      "title": "An idea is learned when it is linked in both directions",
+      "idea": "An idea stored in a concept network does nothing until it is linked to the concepts it depends on, so it can read its input, and from an idea that depends on it, so that something calls it.",
+      "after": "Apart from dependencies, ideas also have inputs and outputs"
+    }
+  ]
+}

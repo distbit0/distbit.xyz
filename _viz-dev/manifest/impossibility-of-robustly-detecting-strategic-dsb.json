@@ -1,0 +1,18 @@
+{
+  "note": "impossibility-of-robustly-detecting-strategic-dsb.md",
+  "post_title": "Impossibility of robustly detecting strategic dsb",
+  "figures": [
+    {
+      "name": "dsb-resolution-filtering",
+      "title": "The accept-side price only counts worlds that reach acceptance",
+      "idea": "The accept market settles only in accepted worlds, so when a favorable audit makes acceptance more likely the accept-side price weights good-audit worlds above their share of all worlds.",
+      "after": "The bias comes from resolution filtering."
+    },
+    {
+      "name": "dsb-silent-selection",
+      "title": "Selection by silence leaves no mark on the accepted path",
+      "idea": "Reset and staleness detectors need a realized movement; a proposer who stays silent on a good signal and intervenes on a bad one leaves the accepted path identical to one with no hidden information.",
+      "after": "Any deterministic rule based on that history must treat both cases the same."
+    }
+  ]
+}

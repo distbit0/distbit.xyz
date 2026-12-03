@@ -1,0 +1,12 @@
+{
+  "note": "the-collateral-price-reflexivity-continuum.md",
+  "post_title": "The collateral price reflexivity continuum",
+  "figures": [
+    {
+      "name": "reflexivity-feedback-loop",
+      "title": "More reflexive collateral needs a higher overcollateralisation ratio",
+      "idea": "Reflexivity adds further falls on top of an initial fall in the collateral's price, so the more reflexive the collateral, the higher the overcollateralisation ratio needed to stay solvent; at the far end no ratio is enough.",
+      "after": "Hence there is some need for DAI"
+    }
+  ]
+}

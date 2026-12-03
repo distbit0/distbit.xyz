@@ -1,0 +1,12 @@
+{
+  "note": "zcash-grant-forecast-cutoff.md",
+  "post_title": "Zcash grant forecast cutoff",
+  "figures": [
+    {
+      "name": "zcash-cutoff-scores",
+      "title": "The outcomes stay fixed; only the quotes move after the cutoff",
+      "idea": "The proposals and outcomes are fixed, so the better score at the later timestamp comes only from quotes that moved after the announced cutoff, mostly on approved grants.",
+      "after": "Brier score averages the squared difference"
+    }
+  ]
+}

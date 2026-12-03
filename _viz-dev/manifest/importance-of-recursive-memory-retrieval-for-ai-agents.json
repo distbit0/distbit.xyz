@@ -1,0 +1,12 @@
+{
+  "note": "importance-of-recursive-memory-retrieval-for-ai-agents.md",
+  "post_title": "Importance of recursive memory retrieval for ai agents",
+  "figures": [
+    {
+      "name": "recursive-retrieval-depth",
+      "title": "A static depth limit cuts a complex idea short",
+      "idea": "A static depth limit either stops above the deeper parts of a complex idea or makes every search read everything to that depth; a search that extends wherever it reads a relevant idea retrieves the whole idea after a brief start.",
+      "after": "Such a design would ensure the retrieval"
+    }
+  ]
+}

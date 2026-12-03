@@ -1,0 +1,12 @@
+{
+  "note": "teaching-llms-ideas-beyond-their-context-limit.md",
+  "post_title": "Teaching llms ideas beyond their context limit",
+  "figures": [
+    {
+      "name": "context-limit-strategies",
+      "title": "Three ways to apply more ideas than one context window holds",
+      "idea": "Parallelisation runs instances side by side (one run's time, none builds on another), serialisation chains them (each builds on the last, time grows with the number of subsets), and abstraction shrinks the set of ideas until one instance holds it.",
+      "after": "Abstraction consists of converting"
+    }
+  ]
+}

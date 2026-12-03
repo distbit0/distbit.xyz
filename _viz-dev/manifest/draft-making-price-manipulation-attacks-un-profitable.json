@@ -1,0 +1,30 @@
+{
+  "note": "draft-making-price-manipulation-attacks-un-profitable.md",
+  "post_title": "Draft making price manipulation attacks un profitable",
+  "figures": [
+    {
+      "name": "manip-break-even",
+      "title": "The debtLimit is the loan at which the attacker breaks even",
+      "idea": "For one manipFactor, the debtLimit is the loan at which loanValue catches up with manipCost plus collateralCost; a higher manipFactor raises the slippage and steepens the loan line.",
+      "after": "`manipCost` is calculated by simulating the slippage"
+    },
+    {
+      "name": "manip-debt-limit-curve",
+      "title": "The safe debtLimit is the lowest point of the curve",
+      "idea": "The debtLimit required by each manipFactor has an asymptote at 1 / LTV and a lowest point above it, which the platform must use; a higher LTV moves the curve left and down.",
+      "after": "You can vary the `LTV` parameter"
+    },
+    {
+      "name": "manip-shared-markets",
+      "title": "The manipulation is paid for once and used on every market",
+      "idea": "The attacker pays manipCost once but borrows up to the debtLimit on every lending market, so separately set limits fail with more than one market and a shared limit does not.",
+      "after": "In this case, they would all be susceptible"
+    },
+    {
+      "name": "manip-safety-margin",
+      "title": "A safety margin lasts until that share of the liquidity is gone",
+      "idea": "The safe debtLimit falls in step with liquidity, so a platform that sets its debtLimit below the calculated one by a margin stays unexploitable until that share of ask orders is withdrawn.",
+      "after": "The solution to this, of course, is to set the platform's"
+    }
+  ]
+}

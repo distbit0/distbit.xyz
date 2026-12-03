@@ -1,0 +1,12 @@
+{
+  "note": "is-burning-tokens-in-exchange-for-bonds-deflationary.md",
+  "post_title": "Is burning tokens in exchange for bonds deflationary",
+  "figures": [
+    {
+      "name": "bond-burn-substitution",
+      "title": "Burning tokens for bonds shrinks supply only as far as bonds are not a substitute",
+      "idea": "Bonds issued for burned tokens substitute for them to some extent, so the supply of basis-like assets falls by less than the tokens burned, and rises once a bond replaces a larger share of a token than its price in tokens.",
+      "after": "\t- which depends on factors such as liquidity"
+    }
+  ]
+}

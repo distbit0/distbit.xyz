@@ -1,15 +1,17 @@
-"""Build a private copy of the whole site from a notes folder, without touching the live site or the notes.
+"""Build a private preview of every post from a notes folder, without touching the live site or the notes.
 
 Usage (needs autoBlogPost's dependencies, so run it through that project):
     uv run --project /home/pimania/dev/notes-tools/autoBlogPost python _viz-dev/preview_site.py \
         --notes /path/to/notes --out /path/to/output
 
-It copies this repository to OUT/site, regenerates OUT/site/_posts from the notes with autoBlogPost's own formatter,
-and runs Jekyll into OUT/html. Then check the result with _viz-dev/check_site.py.
+Each published note goes through autoBlogPost's own formatter and then through kramdown's GFM parser, the converter
+Jekyll uses on GitHub Pages. The result is OUT/html/SLUG/index.html in a plain page that imitates the site's text
+styles and loads assets/viz/loader.js the way _layouts/page.html does, with this repository's assets beside it. It
+does not run Jekyll or the Liquid layouts. Check the result with _viz-dev/check_site.py.
 """
 
 import argparse
-import os
+import html
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,38 @@ import utils  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
+PAGE_SHELL = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+html {{ font-size: 62.5%; }}
+body {{ margin: 0; background: #000; color: #fff; font: 16px "Helvetica Neue", Helvetica, Arial, sans-serif; }}
+.wrapper {{ padding: 0 20px; }}
+.post {{ max-width: 900px; margin: 60px auto; font-size: 2.1rem; }}
+.post p, .post li {{ line-height: 1.65; font-weight: 300; letter-spacing: 0.4px; }}
+.post a {{ color: #00ff00; }}
+.post code {{ font-size: 0.85em; }}
+.post table {{ border-collapse: collapse; font-size: 1.6rem; }}
+.post td, .post th {{ border: 1px solid #333; padding: 4px 8px; }}
+img, pre {{ max-width: 100%; }}
+</style></head>
+<body><div class="wrapper"><div class="post">
+<h1 class="title">{title}</h1>
+{content}
+</div></div>
+<script src="/assets/viz/loader.js"></script>
+</body></html>
+"""
+
+
+def render_markdown(markdown_text):
+    result = subprocess.run(
+        ["ruby", str(REPO_ROOT / "_viz-dev" / "render_markdown.rb")],
+        input=markdown_text, capture_output=True, text=True, check=True,
+    )
+    return result.stdout
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -37,13 +71,13 @@ def main():
     auto_blog.contactInfo = config["contactInfo"]
 
     out_dir = Path(arguments.out)
-    site_dir = out_dir / "site"
+    posts_dir = out_dir / "posts"
     html_dir = out_dir / "html"
-    if site_dir.exists():
-        shutil.rmtree(site_dir)
-    shutil.copytree(REPO_ROOT, site_dir, ignore=shutil.ignore_patterns(".git", "_site", "_posts", ".jekyll-cache", "nohup.out"))
-    posts_dir = site_dir / "_posts"
-    posts_dir.mkdir()
+    for directory in (posts_dir, html_dir):
+        if directory.exists():
+            shutil.rmtree(directory)
+        directory.mkdir(parents=True)
+    shutil.copytree(REPO_ROOT / "assets", html_dir / "assets")
 
     note_paths = (
         auto_blog.find_files_containing_string(arguments.notes, auto_blog.postPostfix)
@@ -60,14 +94,14 @@ def main():
         post_path = posts_dir / auto_blog.generateBlogPostFileName(publication_name, date)
         shutil.copy(note_path, post_path)
         auto_blog.formatPostContents(str(post_path), all_file_names)
-    print(f"converted {len(note_paths)} notes into {posts_dir}")
 
-    environment = dict(os.environ, BUNDLE_GEMFILE=str(REPO_ROOT / "Gemfile"))
-    subprocess.run(
-        ["bundle", "exec", "jekyll", "build", "--source", str(site_dir), "--destination", str(html_dir)],
-        check=True, env=environment,
-    )
-    print(f"built {html_dir}")
+        formatted = frontmatter.load(post_path)
+        slug = auto_blog.note_slug(publication_name)
+        page_dir = html_dir / slug
+        page_dir.mkdir()
+        page = PAGE_SHELL.format(title=html.escape(str(formatted.get("title", slug))), content=render_markdown(formatted.content))
+        (page_dir / "index.html").write_text(page)
+    print(f"converted {len(note_paths)} notes; pages are in {html_dir}")
 
 
 if __name__ == "__main__":

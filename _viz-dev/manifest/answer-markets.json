@@ -1,0 +1,12 @@
+{
+  "note": "answer-markets.md",
+  "post_title": "Answer markets",
+  "figures": [
+    {
+      "name": "answer-markets-final-status",
+      "title": "Rewards follow what still stands at the end of review",
+      "idea": "The judge's answer can reverse several times during review, and a contribution counts at the end only if no standing criticism defeats it, so paying on final status differs from paying each reversal.",
+      "after": "Paying on final status avoids rewarding"
+    }
+  ]
+}

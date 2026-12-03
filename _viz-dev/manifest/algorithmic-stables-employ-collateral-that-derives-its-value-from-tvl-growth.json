@@ -1,0 +1,12 @@
+{
+  "note": "algorithmic-stables-employ-collateral-that-derives-its-value-from-tvl-growth.md",
+  "post_title": "Algorithmic stables employ collateral that derives its value from tvl growth",
+  "figures": [
+    {
+      "name": "algo-stable-growth-collateral",
+      "title": "The collateral tracks the stablecoin's growth, not its size",
+      "idea": "The collateral's value is proportional to the stablecoin's expected growth, not its size, so when growth is expected to turn negative the collateral is worth nothing while the stablecoin still has TVL to back.",
+      "after": "Therefore if long term expected growth rate"
+    }
+  ]
+}

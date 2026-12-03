@@ -1,0 +1,30 @@
+{
+  "note": "futarchy-is-not-secure-without-a-proposal-gatekeeper.md",
+  "post_title": "Futarchy is not secure without a proposal gatekeeper",
+  "figures": [
+    {
+      "name": "gatekeeper-delivery-backstop",
+      "title": "The proposer pays the lower of manipulation cost and delivery cost",
+      "idea": "A proposer who defends the PASS/FAIL spread pays the lower of manipulation cost and delivery cost, so the work is done only when sell flow makes manipulation dearer than delivery.",
+      "after": "If bearish traders sell 4m PASS-ASSET into the wall"
+    },
+    {
+      "name": "gatekeeper-bag-holder-flow",
+      "title": "The milder the harm, the more sell flow it takes to block the proposal",
+      "idea": "Defending the pass threshold costs only the gap between 1.02 and fair PASS-ASSET per unit bought, so a milder harm needs more corrective sell flow before defense costs more than the private benefit.",
+      "after": "Example: a proposer requests a"
+    },
+    {
+      "name": "gatekeeper-selected-branch",
+      "title": "The PASS market prices the branch that passes, not the mix",
+      "idea": "The PASS market prices the branch in which the proposal passes, so the chance of the favourable branch moves the proposal's true value and leaves the PASS price unchanged.",
+      "after": "If $300k of proposal value"
+    },
+    {
+      "name": "gatekeeper-vagueness-deterrence",
+      "title": "A skeptic can think the proposal is probably bad and still not sell",
+      "idea": "Shorting a vague proposal loses more if it is a hidden +EV one than it gains if it is bad, so selling has negative expected profit well below a 50% chance of the good version.",
+      "after": "A skeptic considering whether to countertrade"
+    }
+  ]
+}

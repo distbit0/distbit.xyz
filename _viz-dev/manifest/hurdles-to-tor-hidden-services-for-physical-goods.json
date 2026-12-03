@@ -1,0 +1,12 @@
+{
+  "note": "hurdles-to-tor-hidden-services-for-physical-goods.md",
+  "post_title": "Hurdles to tor hidden services for physical goods",
+  "figures": [
+    {
+      "name": "tor-relay-tradeoff",
+      "title": "Each relay protects the recipient and puts the payload at risk",
+      "idea": "Each relay added to the circuit makes it harder for the sender to identify the recipient, but in physical THS it can also steal the payload, so protection that is nearly free in digital THS costs reliability and drops.",
+      "after": "\t- To facilitate"
+    }
+  ]
+}

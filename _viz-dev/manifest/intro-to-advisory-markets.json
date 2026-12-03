@@ -1,0 +1,12 @@
+{
+  "note": "intro-to-advisory-markets.md",
+  "post_title": "Intro to advisory markets",
+  "figures": [
+    {
+      "name": "advisory-option-chance",
+      "title": "An unlikely option's market can stay wrong",
+      "idea": "A conditional market only resolves if its option is chosen, so the reward for correcting a mispricing is scaled by the option's chance, and an unlikely option's price can stay wrong.",
+      "after": "**Non-trivial probability for all options.**"
+    }
+  ]
+}

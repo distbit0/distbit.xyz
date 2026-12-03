@@ -46,7 +46,7 @@
         ".dv-svg text.dv-mono{font-family:'Liberation Mono',Menlo,Consolas,monospace}",
         ".dv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:10px 0}",
         ".dv-stat{border:1px solid " + colors.grid + ";border-radius:4px;padding:8px 10px;min-width:0}",
-        ".dv-stat-label{font:11px/1.35 'Liberation Mono',Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:" + colors.muted + "}",
+        ".dv-stat-label{font:11px/1.35 'Liberation Mono',Menlo,Consolas,monospace;letter-spacing:.03em;color:" + colors.muted + "}",
         ".dv-stat-value{font:17px/1.4 'Liberation Mono',Menlo,Consolas,monospace;color:" + colors.strong + ";overflow-wrap:anywhere}",
         ".dv-stat-value.dv-good{color:" + colors.green + "}.dv-stat-value.dv-bad{color:" + colors.red + "}.dv-stat-value.dv-accent{color:" + colors.cyan + "}.dv-stat-value.dv-warn{color:" + colors.amber + "}.dv-stat-value.dv-muted{color:" + colors.muted + "}",
         ".dv-message{font-size:14.5px;line-height:1.55;color:" + colors.ink + ";margin:10px 0;padding:9px 11px;border-left:2px solid " + colors.green + ";background:#111}",
@@ -89,10 +89,21 @@
         return element;
     }
 
+    /* Round half away from zero on the number's shortest decimal form, so 0.045 shows as 0.05 rather than the 0.04
+       that its binary value would round to. */
+    function roundDecimal(value, places) {
+        var shifted = Number(Math.abs(value) + "e" + places);
+        if (!isFinite(shifted)) {
+            return value;
+        }
+        var rounded = Number(Math.round(shifted) + "e-" + places);
+        return value < 0 ? -rounded : rounded;
+    }
+
     var format = {
         number: function (value, digits) {
             var places = digits === undefined ? 0 : digits;
-            return Number(value).toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
+            return roundDecimal(Number(value), places).toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
         },
         money: function (value, digits) {
             var sign = value < 0 ? "-" : "";

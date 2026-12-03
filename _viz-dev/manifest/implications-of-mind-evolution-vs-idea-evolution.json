@@ -1,0 +1,18 @@
+{
+  "note": "implications-of-mind-evolution-vs-idea-evolution.md",
+  "post_title": "Implications of mind evolution vs idea evolution",
+  "figures": [
+    {
+      "name": "mind-evolution-controlled-test",
+      "title": "Two minds test one idea only if nothing else differs",
+      "idea": "Comparing two minds measures one idea's effect only if nothing else differs between them; every other idea that differs adds noise that hides it.",
+      "after": "4. efficiency of variation, i.e. how targeted variations are towards the goal"
+    },
+    {
+      "name": "mind-evolution-spread",
+      "title": "Lossy copies cap how far an improvement spreads",
+      "idea": "How fast and how far an improvement spreads depends on identification, replication reach and copying accuracy together; lossy copies cap the spread and can end it.",
+      "after": "\t\t- variation of minds should be more targeted"
+    }
+  ]
+}

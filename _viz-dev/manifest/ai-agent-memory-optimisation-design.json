@@ -1,0 +1,12 @@
+{
+  "note": "ai-agent-memory-optimisation-design.md",
+  "post_title": "Ai agent memory optimisation design",
+  "figures": [
+    {
+      "name": "memory-design-link-weights",
+      "title": "Usefulness ratings fade the links to less useful ideas",
+      "idea": "Every less useful idea stored adds a link that can lead retrieval to a dead end; rating each retrieved idea and moving the weight of the link travelled makes those links fade, so later retrievals reach the useful ideas more often.",
+      "after": "I think that this can be done by having the LLM rate"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "note": "capital-efficiency-of-futures-and-irs.md",
+  "post_title": "Capital efficiency of futures and irs",
+  "figures": [
+    {
+      "name": "capeff-margin-areas",
+      "title": "Each IRS margin is a rate gap times a length of time times the notional",
+      "idea": "The matured cashflow, contract NPV and default exposure margins are each a rate gap times a length of time times the notional, drawn as areas over the life of the post's $100 contract.",
+      "after": "\t- This I'd imagine would depend"
+    }
+  ]
+}

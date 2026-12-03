@@ -1,0 +1,12 @@
+{
+  "note": "agents-can-decide-what-to-remember.md",
+  "post_title": "Agents can decide what to remember",
+  "figures": [
+    {
+      "name": "remember-goals-in-context",
+      "title": "The agent only keeps ideas for goals it can see",
+      "idea": "An agent asked what to store keeps only the ideas relevant to goals in its context, so ideas for out-of-context goals are dropped in error unless a search of its memory and task list first brings the related goals into context.",
+      "after": "As a result, this approach may be improved by first searching"
+    }
+  ]
+}

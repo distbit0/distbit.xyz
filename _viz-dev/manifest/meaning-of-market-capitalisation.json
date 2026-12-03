@@ -1,0 +1,24 @@
+{
+  "note": "meaning-of-market-capitalisation.md",
+  "post_title": "Meaning of market capitalisation",
+  "figures": [
+    {
+      "name": "mcap-bowl-trades",
+      "title": "The bowl's valuation doubles every day with no bid at the last price",
+      "idea": "In the parable the valuation by last trade doubles daily to 53,687,091,200 Rials while no money enters, ownership returns to an even split and no bid stands at the last price.",
+      "after": "The difference between this and the above bowl scenario"
+    },
+    {
+      "name": "mcap-holding-proves",
+      "title": "Holding a share proves its value to the holder only if they could have sold",
+      "idea": "With bids at the last price, a holder who values a share below it sells, so holding proves a value at or above it; with no bid, holding is consistent with any valuation.",
+      "after": "As a result, they may in fact be willing to sell"
+    },
+    {
+      "name": "mcap-all-sell",
+      "title": "Market cap is a floor on holders' valuations, not the proceeds of everyone selling",
+      "idea": "Shares sit with the people who value them most, so market cap is a floor under holders' valuations, while a sale of many shares at once to everyone else clears lower and raises less.",
+      "after": "Given that those who value shares the most"
+    }
+  ]
+}

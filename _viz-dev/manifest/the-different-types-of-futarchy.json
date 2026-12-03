@@ -1,0 +1,30 @@
+{
+  "note": "the-different-types-of-futarchy.md",
+  "post_title": "The different types of futarchy",
+  "figures": [
+    {
+      "name": "futarchy-types-capital-range",
+      "title": "A narrow expected range favours KPI futarchy, a wide one asset futarchy",
+      "idea": "Asset futarchy backs the price range from $0 to the current price and gets the upside without collateral, while KPI futarchy backs only its bounds, so KPI futarchy needs less collateral exactly when the expected range is under 100% of the starting price.",
+      "after": "    *   The capital efficiency of KPI Futarchy also depends"
+    },
+    {
+      "name": "futarchy-types-risk-aversion",
+      "title": "A curved payout makes the market reject a gamble that a linear payout approves",
+      "idea": "With a linear payout the market approves a proposal with a 50% chance of losing every user; a payout that is steeper at low KPI values prices the certain outcome above the gamble's average, so the market rejects it.",
+      "after": "In KPI Futarchy, this risk aversion can be directly addressed"
+    },
+    {
+      "name": "futarchy-types-sensitivity",
+      "title": "A focused KPI lifts a small impact above traders' capital cost",
+      "idea": "Traders price an impact only when it is a larger percentage change than their capital cost, and the same impact is a larger percentage of a KPI focused on the area the proposal affects.",
+      "after": "KPI Futarchy can significantly improve impact sensitivity."
+    },
+    {
+      "name": "futarchy-types-kpi-bounds",
+      "title": "Narrow KPI bounds save collateral but cut outcomes out of the price",
+      "idea": "A KPI market pays every outcome above its upper bound as if it were the bound, so a narrow range saves collateral but pulls the price-implied estimate below the true expectation.",
+      "after": "However, using wider bounds means locking up more collateral"
+    }
+  ]
+}

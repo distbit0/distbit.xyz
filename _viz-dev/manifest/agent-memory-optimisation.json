@@ -1,0 +1,12 @@
+{
+  "note": "agent-memory-optimisation.md",
+  "post_title": "Agent memory optimisation",
+  "figures": [
+    {
+      "name": "memory-opt-blank-instance",
+      "title": "A blank instance shows what the note leaves out",
+      "idea": "The LLM saving a note cannot see what it leaves out because its own context fills the gaps; a blank instance given only the note fails the questions that depend on the missing context, and its answers show what to add.",
+      "after": "Questions about the idea can be asked to this blank instance"
+    }
+  ]
+}

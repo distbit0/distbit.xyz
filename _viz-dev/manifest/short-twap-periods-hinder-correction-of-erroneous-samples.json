@@ -1,0 +1,12 @@
+{
+  "note": "short-twap-periods-hinder-correction-of-erroneous-samples.md",
+  "post_title": "Short twap periods hinder correction of erroneous samples",
+  "figures": [
+    {
+      "name": "twap-outlier-weight",
+      "title": "The shorter the TWAP period, the more an outlier sample weighs",
+      "idea": "An outlier sample's weight is its time as the latest sample divided by the age of the oldest sample, so the same outlier distorts a short TWAP far more than a long one, which is why the oldest sample needs a minimum age.",
+      "after": "In order to ensure that the bots reaction time"
+    }
+  ]
+}

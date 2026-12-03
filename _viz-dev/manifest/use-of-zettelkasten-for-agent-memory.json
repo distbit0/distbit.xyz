@@ -1,0 +1,12 @@
+{
+  "note": "use-of-zettelkasten-for-agent-memory.md",
+  "post_title": "Use of zettelkasten for agent memory",
+  "figures": [
+    {
+      "name": "zettel-semantic-links",
+      "title": "A link's meaning tells the agent which note to open",
+      "idea": "When links between ideas carry meaning, the agent reads the meanings and opens only the note that fits the task; when links only say two ideas are connected, it opens the linked notes one by one.",
+      "after": "- doesn't enforce rigid structure"
+    }
+  ]
+}

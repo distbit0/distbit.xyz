@@ -1,0 +1,12 @@
+{
+  "note": "testing-answer-market-judges.md",
+  "post_title": "Testing answer market judges",
+  "figures": [
+    {
+      "name": "judges-two-errors",
+      "title": "An accuracy gain can hide a rise in false rejection",
+      "idea": "A challenge can fix verdicts on incorrect answers and break verdicts on correct ones at once, so aggregate accuracy can rise while false rejection gets worse.",
+      "after": "Choose the deployment trade-off explicitly."
+    }
+  ]
+}

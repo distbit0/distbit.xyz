@@ -1,0 +1,12 @@
+{
+  "note": "some-auction-dichotomies.md",
+  "post_title": "Some auction dichotomies",
+  "figures": [
+    {
+      "name": "auction-dichotomies",
+      "title": "Two properties decide whether the work is done and who does it",
+      "idea": "With the same three bidders, reservePrice decides whether the work is sure to be done and workDivisible decides whether cheap fractions of the task can compete; bidders' profit comes only from differences in their costs.",
+      "after": "### Analysis of various instances"
+    }
+  ]
+}

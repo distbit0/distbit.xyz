@@ -1,0 +1,24 @@
+{
+  "note": "decision-market-challenges.md",
+  "post_title": "Decision market challenges",
+  "figures": [
+    {
+      "name": "decision-selection-bias",
+      "title": "Expected news lifts score(action) above the unbiased estimate",
+      "idea": "A yes share pays only in the cases where the action is taken, and the decision rule takes the action only after good news, so news expected before the decision lifts score(action) above the unbiased estimate, more so the more news is expected.",
+      "after": "In other words, the more new information expected to be revealed about an action"
+    },
+    {
+      "name": "decision-common-cause",
+      "title": "A common cause shows up in score(action) unless the action is chosen at random",
+      "idea": "When a common cause sways both the choice of action and the metric, the yes and no shares are priced on different mixes of cases, so score(action) shows an effect the action does not have; random selection leaves only the action's own effect.",
+      "after": "In the diagram above, randomising the decision rule"
+    },
+    {
+      "name": "decision-randomise-sometimes",
+      "title": "Rarer random selection means smaller optimal bets",
+      "idea": "Cancelling the market most of the time and multiplying rewards keeps a share's expected value but raises its variance, so the rarer the random selection, the more decisions follow score(action) and the smaller each trader's Kelly-optimal stake.",
+      "after": "Given the above three discussed decision market strategies"
+    }
+  ]
+}

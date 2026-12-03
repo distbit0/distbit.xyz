@@ -1,0 +1,18 @@
+{
+  "note": "pooled-rare-event-count-markets.md",
+  "post_title": "Pooled rare event count markets",
+  "figures": [
+    {
+      "name": "pooled-hidden-count",
+      "title": "The pooled prices stay put while the count price moves",
+      "idea": "A family of joint distributions gives identical pooled prices, so they cannot reveal co-occurrence; the count claim's price moves and identifies E[K], the par divisor and the expected top-up.",
+      "after": "whenever at least one event occurs. Its expected value is zero"
+    },
+    {
+      "name": "pooled-tranches",
+      "title": "Each layer of coverage costs one tail price of the winner count",
+      "idea": "With coverage capped at c winners the insurer pays one dollar per layer from the second winner to the c-th, so each layer costs the price of K >= r, which the scalar count price cannot give.",
+      "after": "The same categorical prices expose each tail threshold."
+    }
+  ]
+}

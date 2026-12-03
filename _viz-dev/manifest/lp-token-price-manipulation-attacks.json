@@ -1,0 +1,24 @@
+{
+  "note": "lp-token-price-manipulation-attacks.md",
+  "post_title": "Lp token price manipulation attacks",
+  "figures": [
+    {
+      "name": "lp-token-read-only-reentrancy",
+      "title": "Inside the callback, the reserves and the LP token supply disagree",
+      "idea": "During a burn the LP token supply is reduced before all reserves have left the pool, so a price read inside the callback between those steps divides too many reserves by too few LP tokens.",
+      "after": "\t\t\t- in order to trigger its re-entrancy guard"
+    },
+    {
+      "name": "lp-token-reserve-pricing",
+      "title": "A large trade inflates LP tokens priced by their reserves",
+      "idea": "A large trade raises the value of the pool's reserves at oracle prices but not its fair value; pricing LP tokens by reserves lets the attacker borrow more than the tokens are worth once the increase exceeds the overcollateralisation ratio.",
+      "after": "\t\t-  [use fair lp token pricing formula]"
+    },
+    {
+      "name": "lp-token-donation-exposure",
+      "title": "A donation pays only when exposure exceeds the LP token's marketcap",
+      "idea": "A donation raises every LP token's price by the donation divided by the marketcap, so it returns more than it costs only to an attacker whose deposits exceed the marketcap, which needs a platform that lends out deposited collateral.",
+      "after": "\t\t- if the lenders of the asset can borrow against their bad debt"
+    }
+  ]
+}
