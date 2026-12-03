@@ -35,7 +35,7 @@ DistbitViz.register("gatekeeper-selected-branch", function (figure) {
         format: function (value) { return value + "%"; }
     });
     var slotValue = figure.slider({
-        id: "slot-value", label: "campaign value with the slot", min: 600, max: 1800, step: 100, value: 1200, format: dollars
+        id: "slot-value", label: "campaign value with the slot", min: 600, max: 1800, step: 100, value: 1500, format: dollars
     });
 
     var plot = figure.plot({ width: 380, height: 236, margin: { top: 8, right: 16, bottom: 30, left: 16 }, label: "PASS-ASSET price in each branch, for unconditional approval and in the market" });

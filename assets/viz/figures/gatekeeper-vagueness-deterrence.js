@@ -79,5 +79,5 @@ DistbitViz.register("gatekeeper-vagueness-deterrence", function (figure) {
         ]);
     });
 
-    figure.note("From the post's example: the proposer holds PASS-ASSET at 1.02 and the bad version is worth 0.994, so selling 1m gains $26k if the proposal is bad. The skeptic is treated as risk-neutral and the position is fixed at 1m PASS-ASSET.");
+    figure.note("From the post's example, where $1m of proposal value maps to 1% of ASSET price: the proposer holds PASS-ASSET at 1.02 and the bad version is worth 0.994, so selling 1m gains $26k if the proposal is bad. The skeptic is treated as risk-neutral and the position is fixed at 1m PASS-ASSET.");
 });

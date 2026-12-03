@@ -5,14 +5,14 @@
     {
       "name": "self-fulfilling-metric-incentive",
       "title": "A large long position pays for raising the metric",
-      "idea": "Each long share earns from every unit of metric increase, so the return from raising the metric grows with the proposer's position while its cost does not, and past some position it covers the cost of the position too.",
+      "idea": "Each long share earns from every unit of metric increase, so the return from raising the metric grows with the proposer's position while its cost does not, and past some position it covers, with the value of winning, the cost of the position too.",
       "after": "A second critical threshold exists"
     },
     {
       "name": "self-fulfilling-window",
       "title": "The window closes as winning gets more valuable or the metric gets cheaper to raise",
       "idea": "The counter-manipulation window is the gap between the market manipulation threshold, set by what winning is worth to the proposer, and the metric manipulation threshold, set by metric cost acceleration.",
-      "after": "The most significant unknowns are project-specific variables"
+      "after": "Markets achieve manipulation resistance when"
     }
   ]
 }

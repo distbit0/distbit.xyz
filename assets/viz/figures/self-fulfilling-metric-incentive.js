@@ -1,6 +1,6 @@
 /* Post: addressing-the-self-fulfilling-futarchy-manipulation-attack. Idea: every long share earns from each unit of
    metric increase, so the proposer's return from raising the metric grows with their position while its cost does
-   not; past some position the return covers both the cost of raising the metric and the cost of the position. */
+   not; past some position the return, with the value of winning, covers both the cost of raising the metric and the cost of the position. */
 DistbitViz.register("self-fulfilling-metric-incentive", function (figure) {
     "use strict";
     var format = DistbitViz.format;
@@ -13,6 +13,7 @@ DistbitViz.register("self-fulfilling-metric-incentive", function (figure) {
     var INITIAL_METRIC_COST = 2000;
     var OWN_VALUE_PER_UNIT = 700;
     var CAPITAL_COST = 0.15;
+    var GRANT_VALUE = 35000;
     var MAX_METRIC_INCREASE = (1 - START_PRICE) * MAX_FORECAST;
     var PRICE_IMPACT_LOSS_PER_SHARE = FORECAST_GAP * PRICE_IMPACT / MAX_FORECAST;
     var CAPITAL_PER_SHARE = (START_PRICE * MAX_FORECAST + FORECAST_GAP * PRICE_IMPACT) / MAX_FORECAST;
@@ -50,7 +51,7 @@ DistbitViz.register("self-fulfilling-metric-incentive", function (figure) {
     figure.legend([
         { label: "return: gain on the long shares plus own value", color: colors.green },
         { label: "cost of raising the metric", color: colors.amber },
-        { label: "plus the cost of the position", color: colors.red, dash: true }
+        { label: "plus the cost of the position, less the value of winning", color: colors.red, dash: true }
     ]);
     var plot = figure.plot({ width: 380, height: 250, margin: { left: 54 }, label: "Return and cost against the size of the metric increase" });
     var message = figure.message();
@@ -64,7 +65,8 @@ DistbitViz.register("self-fulfilling-metric-incentive", function (figure) {
         var returned = returnFromIncrease(shares, increase);
         var metricCost = costOfIncrease(increase, acceleration);
         var leftOver = returned - metricCost;
-        var net = leftOver - positionCost;
+        var net = leftOver + GRANT_VALUE - positionCost;
+        var costToCover = positionCost - GRANT_VALUE;
         var gainPerUnit = shares / MAX_FORECAST + OWN_VALUE_PER_UNIT;
 
         plot.clear();
@@ -77,13 +79,13 @@ DistbitViz.register("self-fulfilling-metric-incentive", function (figure) {
         });
         var increases = DistbitViz.range(0, MAX_METRIC_INCREASE, 81);
         plot.line(increases.map(function (value) { return [value, costOfIncrease(value, acceleration)]; }), { color: colors.amber, width: 2 });
-        plot.line(increases.map(function (value) { return [value, costOfIncrease(value, acceleration) + positionCost]; }), { color: colors.red, width: 2, dash: "5 4" });
+        plot.line(increases.map(function (value) { return [value, Math.max(0, costOfIncrease(value, acceleration) + costToCover)]; }), { color: colors.red, width: 2, dash: "5 4" });
         plot.line([[0, 0], [MAX_METRIC_INCREASE, returnFromIncrease(shares, MAX_METRIC_INCREASE)]], { color: colors.green, width: 2.5 });
         plot.el("line", {
-            x1: plot.px(increase), y1: plot.py(returned), x2: plot.px(increase), y2: plot.py(metricCost + positionCost),
+            x1: plot.px(increase), y1: plot.py(returned), x2: plot.px(increase), y2: plot.py(Math.max(0, metricCost + costToCover)),
             stroke: net >= 0 ? colors.strong : colors.muted, "stroke-width": 3
         });
-        plot.dot(increase, metricCost + positionCost, { color: colors.red, radius: 4 });
+        plot.dot(increase, Math.max(0, metricCost + costToCover), { color: colors.red, radius: 4 });
         plot.dot(increase, returned, { color: colors.green, radius: 5 });
 
         var worth = "With " + format.number(shares) + " long shares, each unit of metric is worth " + format.money(gainPerUnit) + " to the proposer: " +
@@ -94,10 +96,10 @@ DistbitViz.register("self-fulfilling-metric-incentive", function (figure) {
         } else {
             text = worth + "The increase that pays best is " + units(increase) + " units, which returns " + format.money(returned) + " and costs " + format.money(metricCost) + ". ";
             if (net >= 0) {
-                text += "The " + format.money(leftOver) + " left over covers the " + format.money(positionCost) +
+                text += "The " + format.money(leftOver) + " left over and the " + format.money(GRANT_VALUE) + " value of winning cover the " + format.money(positionCost) +
                     " cost of building the position, so the proposer profits by making the inflated price correct and the traders who shorted it lose.";
             } else {
-                text += "The " + format.money(leftOver) + " left over does not cover the " + format.money(positionCost) +
+                text += "The " + format.money(leftOver) + " left over and the " + format.money(GRANT_VALUE) + " value of winning do not cover the " + format.money(positionCost) +
                     " cost of building the position, so the proposer loses " + format.money(-net) + " on this strategy.";
             }
         }
@@ -110,5 +112,5 @@ DistbitViz.register("self-fulfilling-metric-incentive", function (figure) {
         ]);
     });
 
-    figure.note("Uses the model linked in the post with its other inputs unchanged. The forecast range is 0 to 200, so each share pays 1/200 of each unit of metric. The first unit of metric costs $2,000, the proposer values each unit at $700, capital costs 15%, and building the position costs about $0.16 a share in price impact and capital. From a starting price of 0.5 the metric can rise by at most 100 units. The payoff shown leaves out the value of winning, as the model's metric strategy does.");
+    figure.note("Uses the model linked in the post with its other inputs unchanged. The forecast range is 0 to 200, so each share pays 1/200 of each unit of metric. The first unit of metric costs $2,000, the proposer values each unit at $700, capital costs 15%, and building the position costs about $0.16 a share in price impact and capital. From a starting price of 0.5 the metric can rise by at most 100 units. Winning is worth $35,000 to the proposer, the model's default.");
 });

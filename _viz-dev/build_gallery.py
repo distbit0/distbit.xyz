@@ -90,7 +90,7 @@ def main():
         ]
         if issues.get(manifest["note"]):
             points = "".join(f"<li>{html.escape(point)}</li>" for point in issues[manifest["note"]])
-            blocks.append(f'<div class="issues"><div class="eyebrow">Noticed while building, post left unchanged</div><ul>{points}</ul></div>')
+            blocks.append(f'<div class="issues"><div class="eyebrow">Found while building the figures</div><ul>{points}</ul></div>')
         for figure in manifest["figures"]:
             if not (VIZ_DIR / "figures" / f'{figure["name"]}.js').exists():
                 sys.exit(f'Manifest {manifest["note"]} names a missing figure file: {figure["name"]}')

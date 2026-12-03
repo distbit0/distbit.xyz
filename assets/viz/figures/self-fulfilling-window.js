@@ -18,6 +18,8 @@ DistbitViz.register("self-fulfilling-window", function (figure) {
     var CAPITAL_PER_SHARE = (START_PRICE * MAX_FORECAST + FORECAST_GAP * PRICE_IMPACT) / MAX_FORECAST;
     var POSITION_COST_PER_SHARE = PRICE_IMPACT_LOSS_PER_SHARE + CAPITAL_PER_SHARE * CAPITAL_COST;
     var MAX_SHARES = 1000000;
+    var SEARCH_LIMIT = 3000000;
+    var SEARCH_STEP = 1000;
     var MIN_PROFIT = -100000;
     var MAX_PROFIT = 200000;
 
@@ -32,20 +34,38 @@ DistbitViz.register("self-fulfilling-window", function (figure) {
         if (acceleration === 0) { return MAX_METRIC_INCREASE; }
         return Math.min(MAX_METRIC_INCREASE, (gainPerUnit - firstUnitCost) / ((1 + CAPITAL_COST) * acceleration));
     }
-    function metricStrategyProfit(shares, acceleration) {
+    /* The proposer wins the grant under both strategies, so the value of winning is in both payoffs. */
+    function metricStrategyProfit(shares, acceleration, grantValue) {
         var increase = bestMetricIncrease(shares, acceleration);
         var metricCost = (INITIAL_METRIC_COST + increase * acceleration / 2) * increase;
-        return shares * increase / MAX_FORECAST + OWN_VALUE_PER_UNIT * increase - (1 + CAPITAL_COST) * metricCost - POSITION_COST_PER_SHARE * shares;
+        return grantValue + shares * increase / MAX_FORECAST + OWN_VALUE_PER_UNIT * increase - (1 + CAPITAL_COST) * metricCost -
+            POSITION_COST_PER_SHARE * shares;
     }
-    /* Smallest position at which the metric strategy stops losing money, found by bisection. */
-    function metricThreshold(acceleration) {
-        var low = 1;
-        var high = 10 * MAX_SHARES;
-        for (var step = 0; step < 60; step += 1) {
-            var middle = (low + high) / 2;
-            if (metricStrategyProfit(middle, acceleration) >= 0) { high = middle; } else { low = middle; }
+    /* The position between two bounds at which a profit function changes sign, by bisection. */
+    function crossing(profitAt, losingSide, payingSide) {
+        var losing = losingSide;
+        var paying = payingSide;
+        for (var step = 0; step < 50; step += 1) {
+            var middle = (losing + paying) / 2;
+            if (profitAt(middle) < 0) { losing = middle; } else { paying = middle; }
         }
-        return high;
+        return paying;
+    }
+    /* The range of positions at which neither strategy pays, or null when one always does. */
+    function losingRange(acceleration, grantValue) {
+        function bestProfit(shares) { return metricStrategyProfit(shares, acceleration, grantValue); }
+        var firstLosing = null;
+        for (var shares = SEARCH_STEP; shares <= SEARCH_LIMIT; shares += SEARCH_STEP) {
+            var losing = bestProfit(shares) < 0;
+            if (firstLosing === null && losing) { firstLosing = shares; }
+            if (firstLosing !== null && !losing) {
+                return {
+                    start: grantValue === 0 ? 0 : crossing(bestProfit, firstLosing, firstLosing - SEARCH_STEP),
+                    end: crossing(bestProfit, shares - SEARCH_STEP, shares)
+                };
+            }
+        }
+        return null;
     }
     function roundToThousand(shares) { return Math.round(shares / 1000) * 1000; }
 
@@ -73,11 +93,8 @@ DistbitViz.register("self-fulfilling-window", function (figure) {
     figure.draw(function () {
         var grantValue = grant.value;
         var acceleration = costAcceleration.value;
-        var marketThreshold = grantValue / POSITION_COST_PER_SHARE;
-        var metricManipulationThreshold = metricThreshold(acceleration);
-        var marketShown = roundToThousand(marketThreshold);
-        var metricShown = roundToThousand(metricManipulationThreshold);
-        var windowExists = metricManipulationThreshold > marketThreshold;
+        var marketOnlyLimit = grantValue / POSITION_COST_PER_SHARE;
+        var range = losingRange(acceleration, grantValue);
 
         plot.clear();
         plot.domain([0, MAX_SHARES], [MIN_PROFIT, MAX_PROFIT]);
@@ -94,8 +111,8 @@ DistbitViz.register("self-fulfilling-window", function (figure) {
         var aboveZero = addClip("above", top, plot.py(0));
         var belowZero = addClip("below", plot.py(0), bottom);
 
-        if (windowExists) {
-            plot.rect(marketThreshold, MIN_PROFIT, Math.min(metricManipulationThreshold, MAX_SHARES), MAX_PROFIT, { color: colors.cyan, opacity: 0.13 });
+        if (range) {
+            plot.rect(Math.min(range.start, MAX_SHARES), MIN_PROFIT, Math.min(range.end, MAX_SHARES), MAX_PROFIT, { color: colors.cyan, opacity: 0.13 });
         }
         plot.axes({
             xTicks: [0, 250000, 500000, 750000, 1000000],
@@ -106,11 +123,11 @@ DistbitViz.register("self-fulfilling-window", function (figure) {
         });
         plot.hline(0, { color: colors.muted, dash: "1 0" });
 
-        var sharePoints = DistbitViz.range(0, MAX_SHARES, 201).concat([marketThreshold, metricManipulationThreshold])
+        var sharePoints = DistbitViz.range(0, MAX_SHARES, 201).concat(range ? [range.start, range.end] : [])
             .filter(function (shares) { return shares <= MAX_SHARES; })
             .sort(function (first, second) { return first - second; });
         var marketLine = sharePoints.map(function (shares) { return [shares, marketOnlyProfit(shares, grantValue)]; });
-        var metricLine = sharePoints.map(function (shares) { return [shares, metricStrategyProfit(shares, acceleration)]; });
+        var metricLine = sharePoints.map(function (shares) { return [shares, metricStrategyProfit(shares, acceleration, grantValue)]; });
         var bestLine = sharePoints.map(function (shares, index) { return [shares, Math.max(marketLine[index][1], metricLine[index][1])]; });
         plot.line(bestLine, { color: colors.green, width: 4.5 }).setAttribute("clip-path", aboveZero);
         plot.line(bestLine, { color: colors.red, width: 4.5 }).setAttribute("clip-path", belowZero);
@@ -126,31 +143,45 @@ DistbitViz.register("self-fulfilling-window", function (figure) {
             if (right - x < 44) { onLeft = true; }
             plot.text(onLeft ? x - 4 : x + 4, top - 8, text, { anchor: onLeft ? "end" : "start", color: color, size: 11.5 });
         }
-        drawThreshold(marketThreshold, "market", colors.cyan, windowExists);
-        drawThreshold(metricManipulationThreshold, "metric", colors.amber, !windowExists);
-        if (windowExists && plot.px(Math.min(metricManipulationThreshold, MAX_SHARES)) - plot.px(marketThreshold) > 64) {
-            plot.text((plot.px(marketThreshold) + plot.px(Math.min(metricManipulationThreshold, MAX_SHARES))) / 2, top + 14, "window", { anchor: "middle", color: colors.strong, size: 11.5 });
-        }
 
         var text;
-        if (grantValue === 0) {
-            text = "With nothing to gain from winning, the proposer has no reason to buy to sway the market. Raising the metric to make an inflated price correct pays only from " +
-                format.number(metricShown) + " long shares (the metric manipulation threshold).";
-        } else if (windowExists) {
-            text = "Buying to win pays up to " + format.number(marketShown) + " long shares (the market manipulation threshold). Raising the metric to make the inflated price correct pays from " +
-                format.number(metricShown) + " (the metric manipulation threshold). Between them neither strategy pays, so the proposer stops buying and traders can short the inflated price: a counter-manipulation window of " +
-                format.number(metricShown - marketShown) + " shares.";
+        var tiles;
+        if (range) {
+            var marketShown = roundToThousand(range.start);
+            var metricShown = roundToThousand(range.end);
+            drawThreshold(range.start, "market", colors.cyan, true);
+            drawThreshold(range.end, "metric", colors.amber, false);
+            var shadedRight = plot.px(Math.min(range.end, MAX_SHARES));
+            if (shadedRight - plot.px(range.start) > 64) {
+                plot.text((plot.px(range.start) + shadedRight) / 2, top + 14, "window", { anchor: "middle", color: colors.strong, size: 11.5 });
+            }
+            if (grantValue === 0) {
+                text = "With nothing to gain from winning, the proposer has no reason to buy to sway the market. Raising the metric to make an inflated price correct pays only from " +
+                    format.number(metricShown) + " long shares (the metric manipulation threshold).";
+            } else {
+                text = "Buying to win pays up to " + format.number(marketShown) + " long shares (the market manipulation threshold). Raising the metric to make the inflated price correct pays from " +
+                    format.number(metricShown) + " (the metric manipulation threshold). Between them neither strategy pays, so the proposer stops buying and traders can short the inflated price: a counter-manipulation window of " +
+                    format.number(metricShown - marketShown) + " shares.";
+            }
+            tiles = [
+                { label: "market manipulation threshold", value: format.number(marketShown), tone: "accent" },
+                { label: "metric manipulation threshold", value: format.number(metricShown), tone: "warn" },
+                { label: "counter-manipulation window", value: format.number(metricShown - marketShown), tone: "good" }
+            ];
         } else {
-            text = "Buying to win pays up to " + format.number(marketShown) + " long shares, and raising the metric already pays from " + format.number(metricShown) +
-                ". Manipulation is profitable at every position size, so there is no counter-manipulation window in which traders can short safely.";
+            var limitShown = roundToThousand(marketOnlyLimit);
+            drawThreshold(marketOnlyLimit, "market", colors.cyan, true);
+            text = "Buying to win without touching the metric pays up to " + format.number(limitShown) +
+                " long shares, and by then raising the metric already pays. Manipulation is profitable at every position size, so there is no counter-manipulation window in which traders can short safely.";
+            tiles = [
+                { label: "market manipulation threshold", value: format.number(limitShown), tone: "accent" },
+                { label: "metric manipulation threshold", value: "already passed", tone: "warn" },
+                { label: "counter-manipulation window", value: "none", tone: "bad" }
+            ];
         }
         message.set(text);
-        stats.set([
-            { label: "market manipulation threshold", value: format.number(marketShown), tone: "accent" },
-            { label: "metric manipulation threshold", value: format.number(metricShown), tone: "warn" },
-            { label: "counter-manipulation window", value: windowExists ? format.number(metricShown - marketShown) : "none", tone: windowExists ? "good" : "bad" }
-        ]);
+        stats.set(tiles);
     });
 
-    figure.note("A port of the model linked in the post, with its other inputs unchanged: a forecast range of 0 to 200, a starting price of 0.5, a gap of 30 to the forecast that wins, 50% price impact, a first unit of metric costing $2,000, $700 of own value per unit of metric and a 15% capital cost. The market-only payoff is the value of winning minus the cost of the position. The metric payoff is the gain on the long shares plus the proposer's own value for the higher metric, minus the cost of raising it and the cost of the position. The proposer raises the metric by the amount that pays best, up to the top of the forecast range. Thresholds are rounded to the nearest thousand shares.");
+    figure.note("Uses the model linked in the post, with its other inputs unchanged: a forecast range of 0 to 200, a starting price of 0.5, a gap of 30 to the forecast that wins, 50% price impact, a first unit of metric costing $2,000, $700 of own value per unit of metric and a 15% capital cost. Both payoffs include the value of winning and the cost of the position. The metric payoff adds the gain on the long shares and the proposer's own value for the higher metric, minus the cost of raising it. The proposer raises the metric by the amount that pays best, up to the top of the forecast range. Thresholds are rounded to the nearest thousand shares.");
 });
