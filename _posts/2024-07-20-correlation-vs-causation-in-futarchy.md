@@ -43,6 +43,8 @@ These tokens use a scalar design where the payout is proportional to the value o
 - \\(\textsf{Long}^{\text{yes}}_i\\): Redeems for a value proportional to the metric if proposal i is executed  
 - \\(\textsf{Long}^{\text{no}}\\): Redeems for a value proportional to the metric if no proposal in the batch is executed  
 
+Trades in a token are reverted if its condition is not met, so each token's price reflects the expected value of the metric conditional on its outcome, rather than the probability of that outcome.  
+
 The relative price of \\(\textsf{Long}^{\text{no}}\\) and each \\(\textsf{Long}^{\text{yes}}_i\\) reveal what the market expects each action's impact to be on the selected metric (subject to caveats, analysis of which will constitute the remainder of this report). From here onwards `score(action)` will be used to refer to \\(\frac{\textsf{Long}^{\text{yes}}_i}{\textsf{Long}^{\text{no}}}\\) for a given action, where a higher `score(action)` indicates an action is assessed as being more favourable in terms of the metric. The value of `score(action)` can be used to select which actions to take, on the basis of the ratio between each action's cost and its score, i.e. its cost:benefit ratio.  
 
 Implementation of the above requires selection of an AMM design or other mechanism for facilitating the exchange of shares and construction of the composite metric on which to evaluate actions. A decision rule also must be selected, which is an algorithm for deciding which actions to take, given the predicted impact on the metric and magnitude of each action's respective cost.  
@@ -82,7 +84,7 @@ More shark attacks
 ```  
 
 ### Mediation confounding  
-- when you end up measuring the the effect of A on D and the effect of D on B  
+- when you end up measuring the effect of A on D and the effect of D on B  
 - where D is a "mediating" variable, acting as a "bridge" between A and B  
 
 Mediation applies when a variable exists which partially or fully mediates the causal relationship between the dependent and independent variables. Mediation can confound measurements when the mediating variable is not accounted for, causing its impacts to be incorrectly attributed to the independent variable directly impacting the dependent variable. An example of this is if one concluded that propeller rotation is directly responsible for aircraft propulsion, without considering the movement of air (a mediating variable), and therefore decided to use propellers as a propulsion mechanism for spacecraft.  
@@ -188,7 +190,7 @@ This tendency of the standard futarchy setup to overestimate the benefit of an a
 
 ### Impact of new information  
 
-The reason for this asymmetry is that the magnitude of the distortion expected to result from a mediating variable is proportional to its expected variance over the period of the market. If the mediating variable is not expected to change, it is consequently also not expected to increase the correlation between `expected impact of action` and `p(action is taken)`, and hence will not impact `score(action)`. As a result, the more variance expected in the value of `score(action)` (and hence in the output of the decision rule), for a given action, the more the decision market will optimistically bias its estimate of the action's benefit.  
+The reason for this asymmetry is that the magnitude of the distortion expected to result from a mediating variable grows with its expected variance over the period of the market. If the mediating variable is not expected to change, it is consequently also not expected to increase the correlation between `expected impact of action` and `p(action is taken)`, and hence will not impact `score(action)`. As a result, the more variance expected in the value of `score(action)` (and hence in the output of the decision rule), for a given action, the more the decision market will optimistically bias its estimate of the action's benefit. This bias is present in prices formed before the new information is revealed, so it distorts the choice of action to the extent that the decision rule relies on those prices, e.g. by averaging the price over the period of the market.  
 
 ```  
 greater variance in score(action)  
@@ -204,7 +206,9 @@ action is (artificially) more likely to be selected
 
 In other words, the more new information expected to be revealed about an action, the more positively biased its decision market score will be. This can also be thought of as the result of shares conditional on an action being taken having a convex payoff, like options, [resulting in positive gamma](https://blog.moontower.ai/jensens-inequality-as-an-intuition-tool/), and hence positive vega (volatility increases probability of reaching higher points on the convex payoff function), which signifies a positive sensitivity to changes in volatility.  
 
-Another framing of this is that if you think an action's market-implied score is too high, you will be less inclined to correct the mispricing, by buying \\(\textsf{Short}^{\text{yes}}\\), if you think the market will converge to your belief prior to the market closing. This is because if the market-implied score converges (downwards) to your belief, the action is less likely to be taken, in which case your position is worth $0 due to being conditional on the action being taken. So the more you expect the market to update towards your belief, hence the higher the volatility, the less attractive your short position will seem and the more attractive a long position will seem.  
+<div data-viz="decision-selection-bias">Interactive figure, viewable on distbit.xyz: how news expected before the decision lifts score(action) above the unbiased estimate, because the yes share pays only in the cases where the action is taken.</div>  
+
+Another framing of this is that if you think an action's market-implied score is too high, you will be less inclined to correct the mispricing, by buying \\(\textsf{Short}^{\text{yes}}\\), if you think the market will converge to your belief prior to the market closing. This is because if the market-implied score converges (downwards) to your belief, the action is less likely to be taken, in which case your trade is reverted and earns nothing, due to being conditional on the action being taken. So the more you expect the market to update towards your belief, hence the higher the volatility, the less attractive your short position will seem and the more attractive a long position will seem.  
 
 ### Manipulation risk  
 
@@ -236,7 +240,7 @@ Mitigation strategies may involve any of the following:
 
 ### Reverse causality  
 
-Reverse causality is also only partially mitigated by this default decision market configuration. Specifically, reverse causality remains possible via the same channel through which common cause confounding is possible: `score(action)`. If there is a causal path from `expected impact of action` to to action is selected, confounding due to reverse causality can occur. Analysis into what may cause reverse causality and or common cause confounding in decision markets is left for future research.  
+Reverse causality is also only partially mitigated by this default decision market configuration. Specifically, reverse causality remains possible via the same channel through which common cause confounding is possible: `score(action)`. If there is a causal path from `expected impact of action` to `p(action is taken)`, confounding due to reverse causality can occur. Analysis into what may cause reverse causality and or common cause confounding in decision markets is left for future research.  
 
 
 ## Strategy: Decision randomisation  
@@ -255,16 +259,18 @@ p(action is taken)
 
 In the diagram above, randomising the decision rule causes it to no longer have a disparate impact on actions according to how high their `score(action)` is. As a result, it effectively removes the confounding pathway.  
 
+<div data-viz="decision-common-cause">Interactive figure, viewable on distbit.xyz: how a common cause that sways both the choice of action and the metric shows up in score(action), and how choosing the action at random removes it.</div>  
+
 
 The problem with this approach is that it is very expensive, because it requires actions to be taken at random regardless of their expected outcome. It is ironic that for decision market prices to not be confounded, they must not be used to make decisions, as the actions must be taken at random. Fortunately it is possible to avoid almost all confounding, while still being able to use decision market prices to inform decisions.  
 
 ## Strategy: Randomise, sometimes  
 
-The "randomise, sometimes" strategy addresses confounding in decision markets by occasionally selecting actions at random. It works by cancelling the market 90% of the time, making all shares worth $0. In the remaining 10% of cases, an action is randomly selected and the markets are resolved based on the results of these random actions. Trader rewards are then multiplied by 10 to compensate for the 90% cancellation rate.  
+The "randomise, sometimes" strategy addresses confounding in decision markets by occasionally selecting actions at random. It works by cancelling the market 90% of the time, making all shares worth $0, so traders lose what they paid for them. In the remaining 10% of cases, an action is randomly selected and the markets are resolved based on the results of these random actions. The payout of every share is then multiplied by 10 to compensate for the 90% cancellation rate, so a share's expected value is the same as if the market were never cancelled.  
 
 This approach eliminates confounding because traders price shares solely based on the random selection scenario, while the non-random 90% doesn't affect pricing due to market cancellation. Importantly, this strategy allows decision-makers to use market predictions to inform choices 90% of the time, while still maintaining unbiased market prices. It effectively separates the price formation process from actual decision-making, preserving the market's informational value while preventing feedback loops that could distort prices.  
 
-This causal-identification claim does not by itself guarantee truthful reports from traders who care about which action the cancelled branch implements; see infofi-index#Resolution candidate — 2026-08-25.  
+This causal-identification claim does not by itself guarantee truthful reports from traders who care about which action the cancelled branch implements.  
 
 ```  
 expected impact of action  
@@ -296,6 +302,7 @@ It however also has the following challenges:
 2. The variance of returns is higher which, according to the Kelly criterion, means each trader's optimal allocation to decision market shares will be lower. This can also be seen as manifestation of volatility drag. As a result, information is less efficiently elicited from informed market participants, due to their optimal position size being lower, causing them to less quickly correct mispricings.  
 
 Given the above three discussed decision market strategies, a continuous trade-off space emerges between 1) the need to sometimes choose actions at random 2) having to accept a small amount of confounding and 3) market accuracy (due to higher variance).  
+
 ```  
              Accuracy  
                / \  
@@ -303,6 +310,8 @@ Given the above three discussed decision market strategies, a continuous trade-o
              /     \  
   Confounding-------Randomisation  
 ```  
+
+<div data-viz="decision-randomise-sometimes">Interactive figure, viewable on distbit.xyz: how a lower chance of random selection lets more decisions follow score(action) but shrinks each trader's Kelly-optimal stake.</div>  
 
 **Note:**  
 

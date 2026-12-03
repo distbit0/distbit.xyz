@@ -45,4 +45,6 @@ Keep the original claim fixed during this comparison. If a response repairs the 
 
 Choose the deployment trade-off explicitly. For a refutation bounty, a false rejection can pay an invalid objection and remove useful information. An aggregate accuracy gain can conceal that cost. For a claim that remains unresolved, record that uncertainty instead of assigning a convenient reference label.  
 
+<div data-viz="judges-two-errors">Interactive figure, viewable on distbit.xyz: an illustrative comparison of direct judgment with judgment after a challenge, where accuracy rises while false rejection also rises.</div>  
+
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

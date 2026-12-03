@@ -55,4 +55,6 @@ A physical instantiation of THS would be a protocol which allows for physical go
 			- so that the previous transporter can be given a bad reputation  
 	- To facilitate agorism-index.  
 
+<div data-viz="tor-relay-tradeoff">Interactive figure, viewable on distbit.xyz: how each relay added to the circuit lowers both the chance that the sender identifies the recipient and the chance that the payload arrives.</div>  
+
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

@@ -38,6 +38,8 @@ related product: [Brainstorming](https://fermat.ws/brainstorming)
 - Social sharing of components/functions  
 - Connects to Twitter to import ideas from tweets  
 
-Contact me at adp01@pm.me or if you are interested in working on this!  
+<div data-viz="workbench-compose-panels">Interactive figure, viewable on distbit.xyz: a step-through of one workbench session in which two ideas go into a find contradictions panel, its output and a third idea go into a combine panel, and the chain is saved as a custom panel.</div>  
+
+Contact me at adp01@pm.me if you are interested in working on this!  
 
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

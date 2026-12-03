@@ -86,6 +86,8 @@ The aggregate transfer from the underwriter is:
 
 whenever at least one event occurs. Its expected value is zero by construction. The count market therefore identifies the expected transfer without assuming that the events are independent or choosing a copula.  
 
+<div data-viz="pooled-hidden-count">Interactive figure, viewable on distbit.xyz: the two-event example with the chance of both events varied, where the pooled prices stay at 0.50, 0.25 and 0.25 while the count claim price, the par divisor and the expected top-up change.</div>  
+
 This fixed-divisor token is not a standard `$1` binary claim. It pays the same `1 / D_par` whenever its event occurs, regardless of other outcomes. Scaling it to pay `$1` transfers a larger liability to the underwriter.  
 
 ## A fixed one-dollar payout recreates the insurance problem  
@@ -113,6 +115,8 @@ and its expected loss is:
 over `k = 2` through `N`.  
 
 The same categorical prices expose each tail threshold. The price of `K >= r` is the sum of `q_k` from `r` through `N`. An underwriter can quote separate layers for the second winner, third winner, and later winners instead of hiding all multiplicity risk in one fee.  
+
+<div data-viz="pooled-tranches">Interactive figure, viewable on distbit.xyz: who pays each winner in each count state under a coverage cap, with each insured layer priced by the chance of at least that many winners.</div>  
 
 ## Permissionless event addition creates adverse selection  
 

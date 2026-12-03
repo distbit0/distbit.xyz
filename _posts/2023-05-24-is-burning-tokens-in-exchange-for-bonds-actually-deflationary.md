@@ -35,6 +35,8 @@ Of course there are even more fundamental flaws in this design, but I do not rec
 - The magnitude of this effect depends on the extent to which marginal currency holders are able to use bonds as a replacement to currency  
 	- which depends on factors such as liquidity, legal frictions, default risks, financial system integration etc.  
 
+<div data-viz="bond-burn-substitution">Interactive figure, viewable on distbit.xyz: the supply of basis-like assets before and after tokens are burned for bonds, for any extent to which a bond can replace a token and any bond price.</div>  
+
 
 
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

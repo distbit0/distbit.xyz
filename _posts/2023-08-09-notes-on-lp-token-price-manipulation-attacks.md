@@ -33,9 +33,12 @@ The below are some notes on various types of LP token price manipulation attacks
 							- due to temporary distortion of ratio between lp token supply and reserves  
 	- mitigation  
 		- ensure that none of assets in pool are ETH, ERC-677 or ERC-777  
-			- i.e. tokens with callbacks for recipient (when the manipulation involves removing liquidity) and callbacks to sender (when the manipulating involves adding liquidity)  
-		- call state altering function on lp token contract when reading from LP contract  
+			- i.e. tokens with callbacks for recipient (when the manipulation involves removing liquidity) and callbacks to sender (when the manipulation involves adding liquidity)  
+		- call state altering function on LP contract when reading from LP contract  
 			- in order to trigger its re-entrancy guard  
+
+<div data-viz="lp-token-read-only-reentrancy">Interactive figure, viewable on distbit.xyz: a step through one LP token burn, showing that inside the callback the LP token supply is already reduced while some reserves are still in the pool, so reserves divided by supply reads too high.</div>  
+
 - [high price impact flash loan liquidity manipulation](https://cmichel.io/pricing-lp-tokens/)  
 	- explanation  
 		- affects lp token pricing implementations which incorrectly assume amm is balanced  
@@ -45,18 +48,22 @@ The below are some notes on various types of LP token price manipulation attacks
 					- which have the same product (K) as the original amounts, while also being of equal value  
 		- attack consists of:  
 			- a large trade being made in the LP token's market prior to the price reading  
-				- resulting in the LP reserves becoming in-balanced (no longer of equal value)  
+				- resulting in the LP reserves becoming imbalanced (no longer of equal value)  
 				- resulting in the total market value (based on the chainlink price of each reserve asset) of both reserves increasing significantly  
 					- as a result of the trade experiencing high price impact, and hence effectively donating to the reserves  
 			- once the reserves have been manipulated, the attacker then interacts with the targeted lending protocol by:  
 				- depositing the LP tokens as collateral, allowing the attacker to borrow an amount greater than the true value of their LP tokens, and never repay their loan  
-					- (as long as the % by which they increased the LP token's value is greater than the overcollateralisation ratio of the lending market)  
+					- (as long as the manipulated value of the LP tokens, as a % of their true value, is greater than the overcollateralisation ratio of the lending market)  
 			- once they have taken out their highly profitable loan, they then undo their trade on the AMM, making back the costs they initially incurred in the form of price impact  
 	- mitigation  
 		-  [use fair lp token pricing formula](https://blog.alphaventuredao.io/fair-lp-token-pricing/)  
+
+<div data-viz="lp-token-reserve-pricing">Interactive figure, viewable on distbit.xyz: a pool's reserves before and after a large trade, valued at oracle prices and under fair pricing, with the trade size at which borrowing against the LP tokens pays.</div>  
+
 - [donation](https://blog.lodestarfinance.io/post-mortem-summary-13f5fe0bb336) [attack](https://blockauditreport.medium.com/lodestar-finance-6-5-million-exploit-decrypted-blockaudit-675026b9dd12)  
 	- requires attacker to have exposure to LP token > mktcap of lp token  
 		- so that an $x donation to the LP contract results in > $x profit for the attacker (otherwise donating would be unprofitable)  
+			- (more precisely, exposure × the platform's collateral factor must be > mktcap, as only that share of the increase in collateral value can be borrowed out)  
 		- which requires them to be able to borrow the collateral they deposit  
 			- i.e. this attack is not possible on protocols where collateral can not be borrowed  
 				- such as fringe or stablecoin platforms which do not lend out or yield farm collateral  
@@ -89,6 +96,8 @@ The below are some notes on various types of LP token price manipulation attacks
 	- can other lending protocols be affected by this attack even if they implement mitigations, due to another protocol being exploited?  
 		- if they support asset as collateral, lenders of the asset will incur bad debt/defaults, but still be ok due to collateral still covering the original value of the assets  
 		- if the lenders of the asset can borrow against their bad debt, the platform will incur bad debt  
+
+<div data-viz="lp-token-donation-exposure">Interactive figure, viewable on distbit.xyz: the rise in value of an attacker's deposited LP tokens against the cost of a donation, which exceeds the cost only when the deposits are larger than the LP token's marketcap.</div>  
 
 
 Thanks to [Torgin](https://twitter.com/MTorgin) for explaining the donation attack mechanism.  

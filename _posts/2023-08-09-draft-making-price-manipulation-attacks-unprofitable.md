@@ -94,7 +94,7 @@ The `manipCost`, mentioned earlier, refers to the cost of executing the price ma
 The manipulation operation consists of buying $COL on the open market in order to manipulate its price upwards.   
 
 Initially, it might seem that the cost to the attacker is simply the amount they spent to buy this $COL. That, however, would be ignoring the value of the purchased $COL.   
-Once we account for the value of this $COL, it becomes clear that the true cost of this attack is the (un-manipulated/true) value of the acquired $COL minus the amount the attacker expended to purchase the $COL.   
+Once we account for the value of this $COL, it becomes clear that the true cost of this attack is the amount the attacker expended to purchase the $COL minus the (un-manipulated/true) value of the acquired $COL.   
 This can be succinctly summarised as "slippage cost". The greater the slippage, the more expensive the `manipCost` will be for the attacker.  
 
 `manipFactor` is the amount by which the attacker decides to manipulate the price of $COL and is equal to the manipulated price divided by the starting price. For example increasing the price of $COL from $100 to $150 will result in a `manipFactor` of 1.5.  
@@ -117,7 +117,7 @@ Which can be simplified to:  
 `profit = collateralCost(manipFactor x LTV) - collateralCost - manipCost`    
 `profit = collateralCost(manipFactor x LTV - 1) - manipCost`    
 
-`collateralCost` is a particularly important here as, if we can find the maximum safe value for `collateralCost` where profit is still <= 0, we can then plug this into the `loanValue = collateralCost x manipFactor x LTV` equation in order to arrive at the `debtLimit`, which will be the resulting `loanValue`.  
+`collateralCost` is particularly important here as, if we can find the maximum safe value for `collateralCost` where profit is still <= 0, we can then plug this into the `loanValue = collateralCost x manipFactor x LTV` equation in order to arrive at the `debtLimit`, which will be the resulting `loanValue`.  
 
 The way we achieve this is via the following:  
 
@@ -141,6 +141,8 @@ There is one more piece missing: How `manipFactor` and `manipCost` are calculate
 
 `manipCost` is calculated by simulating the slippage incurred from filling all of the orders in the $COL ask orderbook until the price has been increased by `manipFactor`.  
 
+<div data-viz="manip-break-even">Interactive figure, viewable on distbit.xyz: the attacker's loan against their costs for any manipFactor and LTV, with the debtLimit at the point where the two meet.</div>  
+
 A lower `debtLimit` from a certain `manipFactor` indicates that the sum of `manipCost` and `collateralCost` is lower for an attack employing that `manipFactor`. This means that all else being equal, the attack is more profitable.   
 
 In order to be resistant to *all* attacks, we must set the platform `debtLimit` based on which `manipFactor` allows for the most profitable attack. This necessitates, therefore that we devise a way to find the `manipFactor` which results in the lowest `debtLimit` value, and set the final `debtLimit` equal to this value.  
@@ -161,6 +163,8 @@ As a result of the above two countervailing consequences of a higher `manipFacto
 
 To see what a graph of the absolute value of `debtLimit` over the course of a sample orderbook looks like, see the following spreadsheet: https://docs.google.com/spreadsheets/d/14Gxmj3_Vc-XBuf74Cj3xDlFZ3QMGFwZfPCVCw_G7Dgs/edit#gid=885922950.  
 You can vary the `LTV` parameter to see the impact of doing so on the shape of the `debtLimit` curve, after cloning the spreadsheet.  
+
+<div data-viz="manip-debt-limit-curve">Interactive figure, viewable on distbit.xyz: the debtLimit required by each manipFactor on a sample order book, with its asymptote at 1 / LTV and its lowest point, for any LTV.</div>  
 
 Perhaps most notably, the point at which price manipulation attacks become possible* corresponds to the vertical asymptote in the `debtLimit` curve. The true (non-absolute) debt limit flips from being negative to being positive at this point. See the section below: "Lower bound on `manipFactor x LTV` for an attack to be possible" for more information about the significance of this asymptote.  
 
@@ -194,6 +198,8 @@ One of the most obvious limitations of the above as a strategy for preventing pr
 
 To illustrate this, imagine the scenario where five lending markets support $COL as a collateral asset, all of which employ the above strategy for calculating their $COL `debtLimit`.   
 In this case, they would all be susceptible to a profitable price manipulation attack as the attacker now has `debtLimit x 5` revenue potential available which they can use to cover the collateral and price manipulation costs of their attack.   
+
+<div data-viz="manip-shared-markets">Interactive figure, viewable on distbit.xyz: the attacker's loans, collateral, slippage and profit as more lending markets accept the same collateral, with separate or shared debt limits.</div>  
 
 This suggests that lending platforms may need to coordinate with one another to some degree to share the `debtLimit`  in order to prevent the aggregate `debtLimit` between them from exceeding the calculated safe `debtLimit`.   
 
@@ -274,7 +280,7 @@ Only at this point would the contract remove the LP liquidity from the Uniswap p
 It is therefore unlikely that the attacker will need to pay LPs unless the attack succeeds, at which point the LPs do incur the cost of having their LP tokens redeemed, causing them to miss out on trading fees. This means that the attack is extremely cheap for the attacker unless it succeeds. As a result, it acts as a significant griefing vector against any lending platforms preemptively hampering their lending markets upon detection of this attack being attempted.  
 
 There are two potential solutions to both the first and second liquidity manipulation attacks mentioned here:  
-- The protocol to can provision liquidity in these markets itself so as to "enforce" a minimum `manipCost`  
+- The protocol can provision liquidity in these markets itself so as to "enforce" a minimum `manipCost`  
 - In the case of Uniswap markets, it can pay LPs to deposit their LP tokens into a contract which enforces a time-delay on LP token withdrawals. This guarantees the lending platform e.g. 48 hours notice before the LP tokens are able to be redeemed.  
 
 This however, poses a difficulty for collateral assets which are predominantly traded on centralised/off-chain exchanges. In these cases even if "the lending platform" owns or incentivises liquidity, this can not be proven in a trust-minimised fashion to users of the lending platform. As a result, the lending platform's resistance to price manipulation attacks degenerates to a form of "trust us".  
@@ -309,6 +315,8 @@ Modifying a platform's $COL `debtLimit`
 If a platform initially sets its $COL `debtLimit`  to the current `debtLimit` calculated via the above algorithm, the moment liquidity conditions deteriorate at all, the platform becomes exploitable. This is due to the fact that worsening liquidity conditions imply a lower safe `debtLimit`, implying that the initial set `debtLimit` is now higher than what is safe.  
 
 The solution to this, of course, is to set the platform's $COL `debtLimit` to the current calculated `debtLimit` minus a safety margin (probably around 50%). This creates a buffer, allowing the platform operator to react to changes in liquidity by updating the $COL `debtLimit` before the platform becomes exploitable.   
+
+<div data-viz="manip-safety-margin">Interactive figure, viewable on distbit.xyz: how the safe debtLimit falls as ask orders are withdrawn, and the attacker's profit once it drops below the debtLimit the platform set.</div>  
 
 How, though, can the platform's `debtLimit` actually be decreased?    
 An issue arises if the total value of loans taken out against $COL is already greater than the newly calculated `debtLimit`. If the attacker controls loans collateralised with $COL, worth more than the new safe `debtLimit`, they can carry out an attack.   

@@ -37,6 +37,8 @@ The difference between serialisation and parallelisation is that the serialisati
 
 Abstraction consists of converting a set of ideas into a smaller set of ideas which abstract away irrelevant (for the context at hand, or similar contexts) details to leave only the necessary details. These ideas can then be used in a single (or fewer than would otherwise be required) instances of the LLM as a result of being able to fit within the context window.  
 
+<div data-viz="context-limit-strategies">Interactive figure, viewable on distbit.xyz: how parallelisation, serialisation and abstraction each divide a set of ideas too large for one context window between LLM instances, with the number of instances and the time each takes.</div>  
+
 There are strong similarities between the abstraction technique and the parallelisation technique. The difference is probably a matter of degree.  
 Specifically, abstraction involves abstracting away details which aren't relevant to a given context. The more "given context" refers to a class of problems which the AGI expects to need to solve, rather than the particular problem at hand, the more distinct the abstraction technique is from the parallelisation technique.  
 

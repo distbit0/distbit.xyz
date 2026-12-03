@@ -36,6 +36,8 @@ Treating each raw YES quote as a probability gives:
 
 Brier score averages the squared difference between a forecast and its eventual zero-or-one outcome. Log loss penalizes confident errors more heavily. Lower is better for both. The later quotes score better, but that difference cannot be credited to forecasting before the announced deadline.  
 
+<div data-viz="zcash-cutoff-scores">Interactive figure, viewable on distbit.xyz: the YES quote of each of the 37 markets at the announced cutoff and in the October 14 snapshot, against its fixed outcome, with the scores at each timestamp.</div>  
+
 All **37 contract settlements** match the [corrected official result](https://forum.zcashcommunity.com/t/q3-coinholder-directed-retroactive-grants-program-results/57909): **17 approvals and 20 rejections**. Participation before the cutoff comprised 546 swaps in 168 transactions from 11 transaction-origin addresses. Addresses do not establish independent people; turnover does not measure net capital committed.  
 
 ## What remains unmeasured  

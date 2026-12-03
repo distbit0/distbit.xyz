@@ -24,4 +24,6 @@ An AGI should be designed to recursively retrieve ideas from its memory, allowin
 
 Such a design would ensure the retrieval of even the most intricate ideas, which may involve numerous components or dependencies. A static limit on retrieval duration or depth could hinder the extraction of these complex ideas, therefore an adaptable approach is necessary.  
 
+<div data-viz="recursive-retrieval-depth">Interactive figure, viewable on distbit.xyz: a memory search with a static depth limit, which misses the deeper parts of a complex idea, compared with a search that extends wherever it reads a relevant idea.</div>  
+
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

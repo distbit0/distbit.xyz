@@ -31,6 +31,8 @@ Both contributions must survive scrutiny. A response might show that the former 
 
 Paying on final status avoids rewarding an initial claim and its later correction as two successive improvements. It does not by itself settle how to divide credit among overlapping contributions. That requires a stated attribution rule.  
 
+<div data-viz="answer-markets-final-status">Interactive figure, viewable on distbit.xyz: a step-through of the startup-job example, showing the judge's answer reversing as contributions and criticisms arrive and which contributions still stand at the end of review.</div>  
+
 ## Why use this instead of a prediction market?  
 
 A prediction-market trader earns money by buying an outcome below its eventual payout, or selling above it. Knowing something useful is insufficient: the trader must also judge whether the price already reflects it. A contributor can be right about the underlying issue and still lose money on the position.  

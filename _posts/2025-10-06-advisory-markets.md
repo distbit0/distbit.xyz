@@ -66,6 +66,8 @@ Not all of these criteria are necessary, but each enhances the effectiveness of 
 
 **Non-trivial probability for all options.** Any option under consideration must have a meaningful chance of being chosen, as traders have minimal incentive to trade in conditional markets for outcomes with a negligible chance, given the market only resolves if the outcome occurs.  
 
+<div data-viz="advisory-option-chance">Interactive figure, viewable on distbit.xyz: the smallest mispricing worth correcting in an option's conditional market, against the chance that the option is chosen.</div>  
+
 **Manipulation-resistant metrics.** Metrics must resist manipulation sufficiently that decision makers can trust the market’s reliability. Without this property, decision makers may worry that interested parties could manipulate the metric and by extension the market. Asset price metrics generally perform well on this dimension.  
 
 **Contention and disagreement.** A high level of disagreement among traders regarding which approach will yield the best outcome increases trading volume and by extension liquidity and market accuracy.  

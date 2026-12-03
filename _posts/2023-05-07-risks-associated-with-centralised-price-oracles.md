@@ -34,4 +34,6 @@ risks associated with centralised price oracles can be divided into two categori
 	- risk that centralised price oracle decides to stop offering certain price sources due to a change in its business model  
 	- risk that centralised price oracle (not out of malice) changes the parameters/specifications of the price feeds it offers, resulting in degraded security  
 
+<div data-viz="oracle-risks-legal-status">Interactive figure, viewable on distbit.xyz: which of the post's risks apply when the oracle is illegal or legal, and who causes each: its data providers, the state, the oracle company or attackers.</div>  
+
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

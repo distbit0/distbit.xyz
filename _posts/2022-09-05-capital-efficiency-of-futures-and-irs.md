@@ -39,6 +39,8 @@ There are three types of margin which IRS contracts require:
 -  default exposure margin: margin which covers the exposure incurred by either party if the other defaults on them, before they find a new counterparty  
 	- This I'd imagine would depend on some measure of expected volatility in the market fixed rate and also how long it is expected to take for the defaulted-on party to find a new counterparty  
 
+<div data-viz="capeff-margin-areas">Interactive figure, viewable on distbit.xyz: the three IRS margins drawn as areas between rates over the life of the contract, with sliders for the average variable rate so far, the market fixed rate now and a further rate move before a new counterparty is found.</div>  
+
 
 
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

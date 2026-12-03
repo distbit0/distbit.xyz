@@ -31,6 +31,8 @@ This mitigation however depends on the bots reaction time, and the manipulation 
 
 In order to ensure that the bots reaction time, and the manipulation attack duration always constitute a sufficiently small % of the total TWAP duration, it is necessary to enforce a minimum age of the oldest sample used to calculate the TWAP. This is because the total period of the TWAP (used as the denominator when calculating the weight to assign to each sample based on its duration) is equal to the age of the oldest sample in the TWAP series.  
 
+<div data-viz="twap-outlier-weight">Interactive figure, viewable on distbit.xyz: one outlier sample inside a TWAP period, showing that its weight is its time as the latest sample divided by the age of the oldest sample, so a shorter period gives it more weight.</div>  
+
 Hence, a TWAP period should not only be defined by the maximum age of the a sample in the TWAP series, but also the minimum age of the oldest sample.   
 
 

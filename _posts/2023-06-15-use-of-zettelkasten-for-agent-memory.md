@@ -24,11 +24,13 @@ title: Use of zettelkasten for agent memory
 zettelkasten-strat-index may be useful for agent-idea-retrieval and agent-idea-relation-representation for agi-memory  
 
 The benefits of using zettelkasten for agent memory are that:  
-- it is human interprable  
+- it is human interpretable  
 - facilitates discovery of relevant ideas  
 - allows for natural language description of ideas  
 - links between ideas can have meaning (semantic linking)  
 - doesn't enforce rigid structure  
+
+<div data-viz="zettel-semantic-links">Interactive figure, viewable on distbit.xyz: an agent at one idea choosing among five linked notes, opening one note when the links carry meaning and several when they do not.</div>  
 
 Problems which need to be solved:  
 - how for agent to determine when to store an idea  

@@ -61,9 +61,11 @@ If the audit is favorable, the proposal is likely to be accepted and the accept 
 
 If the audit is unfavorable, the proposal is likely to be rejected and the accept condition does not resolve.  
 
-Before the audit is revealed, the accept-side price can be biased upward. The market is effectively putting more weight on the good-audit worlds, because those worlds are more likely to produce acceptance and settlement.  
+Before the audit is revealed, the accept-side price can be biased upward, relative to the proposal's expected value across both audit outcomes. The market is effectively putting more weight on the good-audit worlds, because those worlds are more likely to produce acceptance and settlement.  
 
 The bias comes from resolution filtering. Negative information often prevents the accept condition from resolving, while positive information makes resolution more likely.  
+
+<div data-viz="dsb-resolution-filtering">Interactive figure, viewable on distbit.xyz: how the accept-side price weights good-audit worlds more heavily than their share of all worlds, because the accept market only settles when the proposal is accepted.</div>  
 
 ## TWAP Timing  
 
@@ -239,6 +241,8 @@ proposal finalized
 ```  
 
 Any deterministic rule based on that history must treat both cases the same.  
+
+<div data-viz="dsb-silent-selection">Interactive figure, viewable on distbit.xyz: the live conditional delta in four histories, showing that reset and staleness detectors catch visible decay but see the same flat path in World A and in World B after a good private signal.</div>  
 
 World B contains the selection problem. The proposal reaches acceptance only in the favorable private-signal branch. The unfavorable branch gets filtered out before finalization.  
 

@@ -31,4 +31,6 @@ Below are some potential heuristics for determining how much attention, thought 
 - Novelty of the idea  
 	- relates to the extent to which the idea does not overlap with existing ideas and hence is likely to provide new knowledge  
 
+<div data-viz="novelty-overlap">Interactive figure, viewable on distbit.xyz: a new idea drawn as a circle moving away from existing ideas, with the share of it they do not cover (novelty) and the number of them it overlaps (relevance).</div>  
+
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

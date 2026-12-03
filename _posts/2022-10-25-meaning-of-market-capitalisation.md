@@ -40,6 +40,8 @@ I think what fundamentally differentiates this from most uses of "market capital
 When the market cap of a company such as Google is calculated, it is done so by multiplying the last trading price of a share by the quantity of shares in existence.   
 The difference between this and the above bowl scenario is that there is no liquidity at the bowl's last price, whereas for companies like google, there always is.   
 
+<div data-viz="mcap-bowl-trades">Interactive figure, viewable on distbit.xyz: the parable's trades day by day, showing the bowl's valuation by last trade doubling to 53,687,091,200 Rials while ownership returns to an even split, both bank accounts return to where they started and no bid stands at the last price.</div>  
+
 As a result, for most companies the last price is economically meaningful, as shareholders have the option to sell at said price.   
 
 The existence of this ("bid orderbook") liquidity at the last price proves that all shareholders value every one of their shares more highly than the last price (or more specifically, than the price of the highest bid). Were they to value any of the shares less than this last price, they would have sold them into the available bid liquidity.  
@@ -49,6 +51,8 @@ This situation can be contrasted with that of the bowl in the above scenario, wh
 As a result, the continued possession of the bowl by Hassan and Ali proves very little about how much they value their shares of the bowl. Unlike in the case of google, their continued possession of the bowl does not prove that they value every fraction of it more than the last price they traded it for, as there is no one who is offering to buy it from them at said price.   
 
 As a result, they may in fact be willing to sell their entire stake for $100 at the present moment, but no one would know. They aren't being presented with this opportunity, and as a consequence aren't able to refuse it.  
+
+<div data-viz="mcap-holding-proves">Interactive figure, viewable on distbit.xyz: what a holder does with and without bids at the last price, for any value the holder places on a share, and what continuing to hold proves in each case.</div>  
 
 The above tells us that in the context of most companies, the market capitalisation is meaningful in the sense that it represents the maximum value someone could offer to all shareholders in exchange for their shares, yet still not succeed in acquiring a single share from them.   
 
@@ -89,6 +93,8 @@ From this observation, the market cap measurement effectively calculates a minim
 
 Given that those who value shares the most will be those who already hold them, the clearing price will almost certainly be lower if those who currently hold shares are excluded from holding them (in the hypothetical where they all sell).  
 
+<div data-viz="mcap-all-sell">Interactive figure, viewable on distbit.xyz: what holders value their shares at, the market cap and the proceeds of holders selling at once, when shares sit with the people who value them most.</div>  
+
 > or they might receive more (controlling stakes often trade at a premium) – but the ownership of an interest in GM is sufficiently deep and broad-based that $50 billion is a reasonable estimate for the wealth that would be lost by stockholders in aggregate if the GM stock price suddenly went to zero.  
 
 I think that this mostly mischaracterises what fundamentally differentiates the bowl hypothetical from what determines the value of GM shares. By far the most important difference is that there is no liquidity at the last price in the bowl hypothetical, whereas there is large liquidity at the last price for GM shares.  
@@ -109,7 +115,7 @@ The Terra stablecoin satisfies both, as it was both held by millions of people a
 > 2.  Terra and Luna were “worth” about $20 billion and $40 billion when they were changing hands at their highest prices, in early April 2022. See Matt Levine’s excellent post from May 11th, 2022 for more on specifics: [Terra Flops.](https://www.bloomberg.com/opinion/articles/2022-05-11/terra-flops)  
 > 3.  We talked about this parable before, in a slightly different form in 2017: [A Brainteaser Double-Feature for the Holidays](https://elmwealth.com/brainteaser-double-feature-holidays/)  
 > 4.  FOMO = Fear of Missing Out.  
-> 5.  The final share of the bowl traded was 3/(231), and the cup’s exact “value” using the last trade price was =75/[3/(231)]=53,687,091,200 Rials.  
+> 5.  The final share of the bowl traded was 3/(2<sup>31</sup>), and the cup’s exact “value” using the last trade price was =75/[3/(2<sup>31</sup>)]=53,687,091,200 Rials.  
 > 6.  Or selling some of the bowl to yield-seekers by offering to pay a 20% rate of interest on their bowl investment – in kind, of course.  
 
 

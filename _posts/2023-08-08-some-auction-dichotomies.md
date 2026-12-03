@@ -33,7 +33,7 @@ title: Some auction dichotomies
 - equivalent to: whether it is possible the marginal costs of the contributor to be higher than the marginal cost of any non-contributors  
 - this significantly reduces the competition for the auction  
 	- as the pool of competitors is reduced from those with marginal cost for a fraction of the task that is lower than the clearing price  
-		- to only those who's marginal cost for the entire task is lower than the clearing price   
+		- to only those whose marginal cost for the entire task is lower than the clearing price   
 	- i.e. this is the case where in order to participate:  
 		- rather than simply needing a lower marginal cost for a subset of the task, than any of the current participant(s),  
 			- you actually need a lower marginal cost for the entire task than any of the current participant(s)  
@@ -42,6 +42,9 @@ title: Some auction dichotomies
 
 
 ### Analysis of various instances  
+
+<div data-viz="auction-dichotomies">Interactive figure, viewable on distbit.xyz: three bidders' marginal costs for a ten-unit task, and which units are done under each combination of reservePrice and workDivisible.</div>  
+
 - reservePrice = true, workDivisible = true  
 	- not guaranteed to receive bids, work efficiently allocated amongst bidders  
 	- examples:  
@@ -56,7 +59,7 @@ title: Some auction dichotomies
 	- examples:  
 		- PoW  
 		- PoS  
-		- treausury auctions  
+		- treasury auctions  
 		- Dai CDP liquidation auctions  
 - reservePrice = false, workDivisible = false  
 	- guaranteed to receive bids, work inefficiently allocated to single bidder  

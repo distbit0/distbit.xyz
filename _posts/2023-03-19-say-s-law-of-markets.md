@@ -45,4 +45,6 @@ Key points:
     1. it represents a misallocation by the business which made good x.   
     2. the business did not expect bob to become unemployed and demand less as a result. They produced something which turned out not to be wanted.  
 
+<div data-viz="says-law-allocation">Interactive figure, viewable on distbit.xyz: production and demand for a present good and a future good, showing that total demand equals total production at any level of saving and that goods go unsold only where production is aimed differently from demand.</div>  
+
 If you found this interesting, have feedback or are working on something related, let's meet: [email: me@distbit.xyz](mailto:me@distbit.xyz), [twitter (@distbit0)](https://twitter.com/distbit0), or [20m call](https://cal.com/distbit/call?duration=20)

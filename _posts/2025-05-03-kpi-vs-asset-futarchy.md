@@ -67,6 +67,8 @@ KPI Futarchy is more capital efficient than Asset Futarchy *if* one of two condi
         > *Example:* Instead of using a KPI for "total revenue" (which behaves much like the asset price), one could use a KPI tracking only "revenue generated directly by the proposal under consideration," thus isolating the PnL more closely to the trader's prediction about that specific proposal.  
     *   The capital efficiency of KPI Futarchy also depends on the chosen upper and lower bounds for the KPI. If the KPI is heavily influenced by external factors (high noise), wider bounds are needed, which reduces capital efficiency compared to bounds covering only the proposal's expected impact range. These bounds also determine which outcomes are captured; narrow bounds might distort the market price if the actual outcome falls outside the defined range.  
 
+<div data-viz="futarchy-types-capital-range">Interactive figure, viewable on distbit.xyz: the collateral asset futarchy and KPI futarchy lock for the same exposure as the expected price range widens, with break-even at a range of 100% of the starting price.</div>  
+
 ### Leverage Improves Capital Efficiency  
 ➜ Introducing leverage via liquidations significantly boosts capital efficiency for both Asset and KPI Futarchy, especially for proposals with a low probability of approval.  
 
@@ -116,7 +118,7 @@ KPI Futarchy provides much greater flexibility here.
 ➜ Generally, KPI Futarchy offers more flexibility to adapt to different goals, sensitivities, and organizational needs.  
 
 ### KPI Futarchy Accounts for Risk Aversion via Payoff Modulation  
-➜ KPI Futarchy facilites alignment with a given level of risk aversion by modulating trader payoffs, whereas Asset Futarchy maximises expected asset value by default.  
+➜ KPI Futarchy facilitates alignment with a given level of risk aversion by modulating trader payoffs, whereas Asset Futarchy maximises expected asset value by default.  
 
 By default, Futarchy markets predict the *expected* outcome (a probability-weighted average). However, in many contexts decision makers are risk-averse; hence they care more about avoiding large losses than achieving proportionally large gains. Put differently, their "utility" is not a linear function of the metric which they are optimising.  
 
@@ -125,7 +127,9 @@ By default, Futarchy markets predict the *expected* outcome (a probability-weigh
 
 In KPI Futarchy, this risk aversion can be directly addressed by modulating the trader payoff function. The mapping from the final KPI value to the collateral payout can be made non-linear to reflect the organization's aversion to specific outcomes (e.g., heavily penalizing low KPI values).  
 
-In Asset Futarchy, making such an adjustment is not straightforward because the markets simply price the asset, however fortunately it is also not necesasry in the context of asset futarchy, given that companies should be trying to maximise the simple expected value of their share price anyway.  
+<div data-viz="futarchy-types-risk-aversion">Interactive figure, viewable on distbit.xyz: how a payout that is steeper at low KPI values makes the market reject the 50/50 gamble that a linear payout approves.</div>  
+
+In Asset Futarchy, making such an adjustment is not straightforward because the markets simply price the asset, however fortunately it is also not necessary in the context of asset futarchy, given that companies should be trying to maximise the simple expected value of their share price anyway.  
 
 ### KPI Futarchy Can Offer Higher Proposal Impact Sensitivity  
 ➜ KPI Futarchy can enhance proposal impact-sensitivity, allowing detection of smaller impacts, by focusing the KPI on the specific area affected by a decision.  
@@ -143,12 +147,14 @@ Several approaches can increase sensitivity:
 
 *   Supporting leveraged positions (boosts capital efficiency, making small gains more attractive).  
 *   Employing yield-bearing collateral assets (reduces trader opportunity costs, as proposed by Seer: [Capital efficiency](https://seer-2.gitbook.io/seer/seer-solution/capital-efficency) ).  
-*   Prohibiting redemption of short & long tokens until the resolution date, rather than at any point over the market's duration as is usally permitted.  
+*   Prohibiting redemption of short & long tokens until the resolution date, rather than at any point over the market's duration as is usually permitted.  
 *   Using a non-linear KPI mapping function in KPI Futarchy that magnifies the payout differences at the low end of the KPI range, making small impacts more significant to trader returns. However this has the risk of unintentionally distorting futarchy decisions in the direction of lower risk tolerance.  
 
 Asset Futarchy is typically sensitive enough for major, top-level decisions that will clearly move the overall asset price. However, it is often *insufficiently* sensitive for more granular decisions whose impact on the total asset value is likely to be small or imperceptible.  
 
 KPI Futarchy can significantly improve impact sensitivity. By selecting a KPI that is more focused on the specific area affected by the decision, the proposal's impact becomes a larger *percentage* change relative to that focused KPI. This increases the incentive for traders to price the impact accurately, making it potentially viable for both high-level and lower-level decisions.  
+
+<div data-viz="futarchy-types-sensitivity">Interactive figure, viewable on distbit.xyz: how a KPI focused on the area a proposal affects turns a 3% impact into a percentage change larger than traders' capital cost.</div>  
 
 However, KPI Futarchy can run into sensitivity issues if the chosen KPI is too high-level or broad compared to the magnitude of most proposals. If typical proposals only cause tiny percentage changes in the KPI, they might still fall below the sensitivity threshold. The KPI needs to be on a similar "scale" to the proposals being evaluated.  
 
@@ -178,6 +184,8 @@ KPI Futarchy requires the market creator to specify upper and lower KPI bounds i
 *   **Wider bounds** reduce distortion (incentivizes traders to price in even extreme outcomes).  
 
 However, using wider bounds means locking up more collateral to cover unlikely outcomes, reducing capital efficiency. This tension means distortion and capital efficiency are often inversely related in basic KPI Futarchy. Furthermore, the need for someone to set the bounds reduces *credible neutrality*. A market creator could potentially set bounds strategically to disadvantage proposals they oppose (e.g., setting a low upper bound for a proposal they dislike to bias the market's estimate downwards). Introducing leverage can mitigate this by decoupling the KPI range from capital efficiency.  
+
+<div data-viz="futarchy-types-kpi-bounds">Interactive figure, viewable on distbit.xyz: how lowering a KPI market's upper bound saves collateral but pulls the price-implied estimate below the true expectation.</div>  
 
 Asset Futarchy avoids these specific issues. It doesn't require an arbitrary upper price bound to be set, nor does it require collateral to be locked for extreme upside possibilities. Just as buying Bitcoin at `$15k` didn't require locking up collateral in case it hit `$100k`, Asset Futarchy handles potential upside naturally.  
 
@@ -209,7 +217,7 @@ Traders generally fear KPI manipulation more than asset-price manipulation. Asse
 
 KPI-based Futarchies thus possess lower inherent credible neutrality from a trader's viewpoint. It's crucial for designers to select KPIs with transparent, well-understood, and high manipulation costs, and communicate these properties clearly.  
 
-An subtle point is that if the cost for traders to decrease the ground truth value of a metric is similar to a Futarchy's proposal's `cost / expected metric increase`, then one or more of the following will be true:  
+A subtle point is that if the cost for traders to decrease the ground truth value of a metric is similar to a Futarchy's proposal's `cost / expected metric increase`, then one or more of the following will be true:  
 - either the proposal creator will find it profitable to manipulate their own proposal's futarchy markets  
 - or traders will find it profitable to manipulate the ground truth value of the metric  
 This is because a futarchy market's liquidity is ultimately limited by the manipulation cost of the metric, or else the market risks becoming a metric "manipulation bounty" in the eyes of sophisticated traders. However liquidity must also be sufficient to deter a proposal creator from trying to manipulate their own futarchy markets.  
@@ -220,7 +228,7 @@ This is because a futarchy market's liquidity is ultimately limited by the manip
 (Recommended reading: [Futarchy as Trustless Joint Ownership](https://www.umbraresearch.xyz/writings/futarchy)). In traditional DAOs or corporations, minorities are often subject to the whims of majority coalitions, exposing them to potential value extraction (expropriation). Futarchy, by ensuring decisions pass only if they are predicted to increase token value, provides a strong protection against this, with significantly lower overhead than traditional legal recourse.  
 
 > *Mechanism:* If a majority proposes an expropriating action (harms overall value but benefits them), the predicted asset price conditional on the proposal *passing* will fall sharply. The price conditional on it *failing* will reflect the fair pre-proposal value. To force passage, the attacker must buy up the low-value 'pass' tokens and sell off the higher-value 'fail' tokens.  
-*   *Outcome:* Minority holders can sell their stake to the attacker at a premium. The attacker effectively funds a risk-free exit for all existing holders while incurring prohibitive costs, making such attacks unprofitable.  
+*   *Outcome:* Minority holders can sell their stake to the attacker at a premium. The attacker effectively funds a risk-free exit for all existing holders while incurring prohibitive costs, making such attacks unprofitable. This relies on minority holders selling into the attacker's bids; a holder who does not sell is still expropriated.  
 
 In contrast, KPI Futarchy *cannot* provide this trustless guarantee for minority asset holders. A proposal might correctly predict an increase in the chosen KPI and therefore pass, yet still harm the underlying asset value held by minorities. They would have no recourse within the Futarchy mechanism itself.  
 
