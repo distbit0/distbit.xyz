@@ -1,0 +1,12 @@
+{
+  "note": "risks-associated-with-centralised-price-oracles.md",
+  "post_title": "Risks associated with centralised price oracles",
+  "figures": [
+    {
+      "name": "oracle-risks-legal-status",
+      "title": "Who can break the price feed depends on the oracle's legal status",
+      "idea": "If the oracle is illegal or may become illegal, its risks come from its data providers and the state; if it is legal, five of its six risks come from the oracle company itself and the sixth is a hack. Every risk and the actor it names are the post's own.",
+      "after": "risk that centralised price oracle (not out of malice) changes the parameters"
+    }
+  ]
+}
