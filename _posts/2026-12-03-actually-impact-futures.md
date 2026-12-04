@@ -2,7 +2,7 @@
 articleUrl: https://distbit.xyz/actually-impact-futures
 author: distbit
 category: blog
-date: 2026-02-03 00:00
+date: 2026-12-03 00:00
 description: ''
 gist_url: https://gist.github.com/1906750660be85a0f69290899104bb11
 headerImage: false
@@ -279,11 +279,11 @@ Impact futures still face the liquidity bootstrapping problem common to new inst
 
 The number of new markets a deployment must bootstrap depends on its settlement index and on which impact products it offers. Hedging only requires one outcome-conditional impact market. Speculation only requires one unconditional impact market. Offering both requires the two outcome-conditional impact markets, which the wrapper bundles into the unconditional claim. The last three columns below give the total number of new markets, assuming a liquid event market already exists:  
 
-| Settlement index | Conditional asset markets | Hedging only | Speculation only | Both, via the wrapper |  
-|---|---|---|---|---|  
-| Direct spread of two conditional markets | 2 | 3 | 3 | 4 |  
-| One conditional market with spot and probability | 1 | 2 | 2 | 3 |  
-| Event beta from spot and probability | 0 | 1 | 1 | 2 |  
+| Settlement index                                 | Conditional asset markets | Hedging only | Speculation only | Both, via the wrapper |  
+| ------------------------------------------------ | ------------------------- | ------------ | ---------------- | --------------------- |  
+| Direct spread of two conditional markets         | 2                         | 3            | 3                | 4                     |  
+| One conditional market with spot and probability | 1                         | 2            | 2                | 3                     |  
+| Event beta from spot and probability             | 0                         | 1            | 1                | 2                     |  
 
 Conditional futures alone require the two conditional asset markets. The event-beta index with both impact products therefore needs no more new markets than conditional futures, and removes the need to bootstrap conditional asset markets, although the event and impact-future markets must still become liquid. A separate percentage-spread speculative market adds one market to the hedging-only count. Where no liquid event market exists, every deployment needs one more market. Decisions that follow the market's own estimate need one of the first two rows, as the futarchy section notes.  
 
