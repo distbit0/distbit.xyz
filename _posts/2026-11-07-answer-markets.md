@@ -6,9 +6,11 @@ date: 2026-11-07 00:00
 description: Pay people and agents for information that changes a decision and survives
   criticism.
 draft: true
+gist_url: https://gist.github.com/e8356dc29c6c2336f926db145c342eb2
 headerImage: false
 hidden: true
 layout: post
+live: true
 published: true
 tag: []
 title: Answer markets
